@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Portafolio 2D &amp; 3D</title>
 
-  <!-- Google Fonts: ONLY Roboto (400, 500, 700, 900) -->
+  <!-- Google Fonts: EXCLUSIVAMENTE Roboto (400, 500, 700, 900) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -15,25 +15,23 @@
 
   <style>
     /* =====================================================================
-       1. DESIGN TOKENS & RESET (PURE BLACK · ROBOTO · SHARP SQUARE SYSTEM)
+       1. TOKENS Y RESET GLOBAL (NEGRO PURO · ROBOTO · SISTEMA CUADRADO)
        ===================================================================== */
     :root {
       --bg: #000000;
       --text: #f5f5f5;
-      --muted: #a3a3a3;
-      --tab-inactive: #9e9e9e;
-      --tab-hover: #f0f0f0;
-      --tab-bg: #242424;
-      --tab-border: #383838;
-      --footer: #525252;
-      --footer-hover: #b5b5b5;
+      --muted: #c8c8c8;
+      --tab-inactive: #a0a0a0;
+      --tab-active-bg: #323232;
+      --footer: #9a9a9a;
 
       --orange: #ff7300;
-      --orange-lip: #a34600;
+      --orange-lip: #b34900;
       --blue: #1668ff;
-      --blue-lip: #0a3f9e;
+      --blue-lip: #0d42a8;
+      --discord-accent: #5865f2;
 
-      --tile-size: clamp(230px, 34vh, 360px);
+      --row-height: clamp(220px, 34vh, 360px);
     }
 
     *, *::before, *::after {
@@ -54,6 +52,8 @@
       overflow-x: hidden;
     }
 
+    /* Bloquea scroll en html y body para que no aparezca barra lateral con el visor abierto */
+    html.lightbox-open,
     body.lightbox-open {
       overflow: hidden;
       touch-action: none;
@@ -68,7 +68,7 @@
     }
 
     /* =====================================================================
-       2. LAYOUT — TWO STACKED HORIZONTAL SECTIONS (NO HEADER, NO LOGO)
+       2. ESTRUCTURA PRINCIPAL — DOS TIRAS HORIZONTALES (SIN HEADER NI LOGO)
        ===================================================================== */
     .portfolio {
       width: 100%;
@@ -76,33 +76,33 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding-top: clamp(20px, 3.2vh, 38px);
-      padding-bottom: 18px;
+      padding-top: clamp(16px, 2.8vh, 30px);
+      padding-bottom: 24px;
     }
 
     .sections-stack {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: clamp(28px, 4.2vh, 48px);
+      gap: clamp(22px, 3.6vh, 42px);
     }
 
     .gallery-section {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     /* =====================================================================
-       3. SECTION TOOLBARS (TACTILE 3D BUTTON + SUB-FILTER TABS)
+       3. BARRA DE CONTROLES (BOTÓN 3D TÁCTIL + PESTAÑAS PLANAS MATE)
        ===================================================================== */
     .toolbar {
       display: flex;
       align-items: center;
       flex-wrap: nowrap;
       gap: 8px;
-      padding: 0 18px 4px;
+      padding: 0 16px 4px;
       overflow-x: auto;
       overflow-y: hidden;
       scrollbar-width: none;
@@ -114,7 +114,7 @@
       display: none;
     }
 
-    /* Tactile 3D button for "2D" and "3D" */
+    /* Botón cuadrado 3D táctil para 2D y 3D */
     .cat-btn {
       flex: 0 0 auto;
       display: inline-flex;
@@ -124,7 +124,7 @@
       min-width: 56px;
       padding: 0 16px;
       border: 1px solid #000000;
-      border-radius: 4px;
+      border-radius: 3px;
       color: #ffffff;
       font-family: 'Roboto', sans-serif;
       font-size: 15px;
@@ -140,17 +140,17 @@
     .cat-btn--2d {
       background-color: var(--orange);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
         0 3px 0 var(--orange-lip),
-        0 5px 10px rgba(0, 0, 0, 0.7);
+        0 5px 10px rgba(0, 0, 0, 0.75);
     }
 
     .cat-btn--3d {
       background-color: var(--blue);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
         0 3px 0 var(--blue-lip),
-        0 5px 10px rgba(0, 0, 0, 0.7);
+        0 5px 10px rgba(0, 0, 0, 0.75);
     }
 
     .cat-btn:hover {
@@ -163,16 +163,16 @@
 
     .cat-btn--2d:active {
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
         0 1px 0 var(--orange-lip),
-        0 2px 5px rgba(0, 0, 0, 0.75);
+        0 2px 4px rgba(0, 0, 0, 0.8);
     }
 
     .cat-btn--3d:active {
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
         0 1px 0 var(--blue-lip),
-        0 2px 5px rgba(0, 0, 0, 0.75);
+        0 2px 4px rgba(0, 0, 0, 0.8);
     }
 
     .cat-btn:focus-visible {
@@ -180,7 +180,7 @@
       outline-offset: 2px;
     }
 
-    /* Sub-filter tab group */
+    /* Pestañas de sub-filtro */
     .tabs {
       display: flex;
       align-items: center;
@@ -192,15 +192,14 @@
       flex: 0 0 auto;
       height: 34px;
       padding: 0 14px;
-      border-radius: 3px;
-      border: 1px solid transparent;
+      border: 0;
       border-bottom: 2px solid transparent;
+      border-radius: 2px;
       background-color: transparent;
       color: var(--tab-inactive);
       font-family: 'Roboto', sans-serif;
       font-size: 14px;
       font-weight: 500;
-      letter-spacing: 0.01em;
       line-height: 1;
       cursor: pointer;
       white-space: nowrap;
@@ -210,12 +209,11 @@
     }
 
     .tab-btn:hover {
-      color: var(--tab-hover);
+      color: #ffffff;
     }
 
     .tab-btn.is-active {
-      background-color: var(--tab-bg);
-      border-color: var(--tab-border);
+      background-color: var(--tab-active-bg);
       color: #ffffff;
       font-weight: 700;
     }
@@ -234,13 +232,15 @@
     }
 
     /* =====================================================================
-       4. SEAMLESS EDGE-TO-EDGE SQUARE COLLAGE STRIPS (ZERO GAP, NO ARROWS)
+       4. TIRAS COLLAGE SIN ESPACIO (GAP: 0 · PROPORCIÓN NATURAL · SIN FLECHAS)
        ===================================================================== */
     .strip {
       width: 100%;
+      height: var(--row-height);
       display: flex;
       flex-direction: row;
       flex-wrap: nowrap;
+      align-items: stretch;
       gap: 0;
       margin: 0;
       padding: 0;
@@ -263,19 +263,17 @@
     }
 
     .tile {
-      flex: 0 0 var(--tile-size);
-      width: var(--tile-size);
-      height: var(--tile-size);
-      aspect-ratio: 1 / 1;
+      flex-shrink: 0;
+      height: 100%;
+      width: auto;
       margin: 0;
       padding: 0;
-      border: none;
+      border: 0;
       border-radius: 0;
       outline: none;
-      background-color: #111111;
-      overflow: hidden;
-      cursor: pointer;
+      background-color: transparent;
       display: block;
+      cursor: pointer;
     }
 
     .tile:focus-visible {
@@ -286,72 +284,141 @@
     }
 
     .tile img {
-      width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      width: auto;
       display: block;
-      border: none;
+      flex-shrink: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
       border-radius: 0;
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
-      transition: filter 0.16s ease, opacity 0.16s ease;
+      transition: filter 0.14s ease;
     }
 
     .tile:hover img {
-      filter: brightness(1.09);
+      filter: brightness(1.08);
     }
 
     .empty-msg {
-      padding: 40px 18px;
-      color: var(--footer);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      color: #666666;
       font-size: 13px;
-      font-weight: 400;
     }
 
     /* =====================================================================
-       5. SUBTLE MINIMAL FOOTER (BOTTOM-RIGHT, NO ARTIST NAME)
+       5. FOOTER MINIMALISTA DE REDES SOCIALES + COPIAR DISCORD
        ===================================================================== */
-    .footer {
+    .social-footer {
       width: 100%;
-      padding: 20px 18px 2px;
+      padding: 28px 16px 4px;
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--footer);
+      flex-wrap: wrap;
+      gap: 18px;
     }
 
-    .footer a {
+    .social-link,
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 2px;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
       color: var(--footer);
+      font-family: 'Roboto', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
       text-decoration: none;
+      cursor: pointer;
+      user-select: none;
       transition: color 0.14s ease;
     }
 
-    .footer a:hover {
-      color: var(--footer-hover);
+    .social-link svg,
+    .social-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      fill: currentColor;
     }
 
-    .footer-sep {
-      color: #363636;
-      user-select: none;
+    .social-link:hover,
+    .social-btn:hover {
+      color: #ffffff;
+    }
+
+    .social-link:focus-visible,
+    .social-btn:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    /* Contenedor relativo para posicionar el mini toast justo encima de Discord */
+    .discord-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .copy-toast {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      right: 0;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background-color: #161616;
+      border: 1px solid #383838;
+      border-left: 2px solid var(--discord-accent);
+      border-radius: 2px;
+      color: #ffffff;
+      font-family: 'Roboto', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .copy-toast svg {
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: var(--discord-accent);
+      stroke-width: 2.5;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+      flex-shrink: 0;
     }
 
     /* =====================================================================
-       6. FRAMELESS MINIMALIST LIGHTBOX (BARE IMAGE + ZOOM + BOTTOM INFO)
+       6. VISOR TRANSPARENTE MINIMALISTA (SOLO FOTO + × + ↑ / DRAWER OSCURO)
        ===================================================================== */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background-color: rgba(0, 0, 0, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: flex;
-      flex-direction: column;
+      /* Fondo translúcido para dejar ver levemente la galería detrás */
+      background-color: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -364,70 +431,46 @@
       pointer-events: auto;
     }
 
-    /* Top minimal translucent corner controls */
-    .lb-topbar {
-      position: relative;
-      z-index: 5;
-      flex-shrink: 0;
-      width: 100%;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
-    }
-
-    .lb-controls {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      pointer-events: auto;
-    }
-
-    .lb-btn {
-      height: 30px;
-      min-width: 30px;
-      padding: 0 8px;
-      border-radius: 3px;
-      border: 1px solid #2c2c2c;
-      background-color: #1a1a1a;
-      color: #d4d4d4;
+    /* Botón cerrar × minimalista y transparente en la esquina superior derecha */
+    .lb-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 30;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: #ffffff;
       font-family: 'Roboto', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 28px;
+      font-weight: 400;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      opacity: 0.72;
       cursor: pointer;
       user-select: none;
-      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      transition: opacity 0.14s ease;
     }
 
-    .lb-btn:hover {
-      background-color: #262626;
-      border-color: #4a4a4a;
-      color: #ffffff;
+    .lb-close:hover {
+      opacity: 1;
     }
 
-    .lb-btn--pct {
-      min-width: 50px;
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
+    .lb-close:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+      opacity: 1;
     }
 
-    .lb-btn--close {
-      min-width: 32px;
-      font-size: 18px;
-      font-weight: 400;
-    }
-
-    /* Center stage where the bare image floats with zero frame/card */
+    /* Escenario completo donde flota la imagen sin marco, sin borde ni caja */
     .lb-stage {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      width: 100%;
+      position: absolute;
+      inset: 0;
+      z-index: 5;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -448,79 +491,184 @@
 
     .lb-img {
       max-width: 92vw;
-      max-height: 76vh;
+      max-height: 86vh;
       width: auto;
       height: auto;
       object-fit: contain;
       display: block;
-      border: none;
+      border: 0;
       border-radius: 0;
       background: transparent;
+      box-shadow: none;
       transform-origin: center center;
       will-change: transform;
       pointer-events: none;
-      transition: transform 0.14s ease-out;
+      transition: transform 0.12s ease-out;
     }
 
     .lb-stage.is-dragging .lb-img {
       transition: none;
     }
 
-    /* Clean bottom info bar centered beneath the bare image (no box/card) */
-    .lb-info {
-      position: relative;
-      z-index: 5;
-      flex-shrink: 0;
-      width: 100%;
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 12px 20px 16px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
+    /* Flecha minimalista ↑ inferior centrada (modo foto sola) */
+    .lb-arrow-trigger {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 25;
+      width: 44px;
+      height: 36px;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.78;
+      cursor: pointer;
+      transition: opacity 0.16s ease, transform 0.2s ease;
     }
 
-    .lb-meta {
+    .lb-arrow-trigger:hover {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-3px);
+    }
+
+    .lb-arrow-trigger svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+
+    .lightbox.is-drawer-open .lb-arrow-trigger {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Panel oscuro desplegable inferior (esquinas cuadradas, max-height 55vh) */
+    .lb-drawer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 28;
+      max-height: 55vh;
+      overflow-y: auto;
+      background-color: rgba(10, 10, 10, 0.96);
+      border-top: 1px solid #262626;
+      border-radius: 0;
+      transform: translateY(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lightbox.is-drawer-open .lb-drawer {
+      transform: translateY(0);
+    }
+
+    /* Barra superior del panel con flecha ↓ para replegar */
+    .lb-drawer-handle {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 0;
+      background-color: rgba(10, 10, 10, 0.98);
+      border-bottom: 1px solid #1d1d1d;
+    }
+
+    .lb-drawer-close-arrow {
+      width: 48px;
+      height: 28px;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: #ffffff;
+      opacity: 0.78;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.14s ease, transform 0.16s ease;
+    }
+
+    .lb-drawer-close-arrow:hover {
+      opacity: 1;
+      transform: translateY(2px);
+    }
+
+    .lb-drawer-close-arrow svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+
+    .lb-drawer-inner {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 22px 26px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .lb-drawer-main {
+      flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 8px;
     }
 
     .lb-title {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 700;
       color: #ffffff;
       line-height: 1.25;
     }
 
     .lb-desc {
+      font-size: 14px;
+      font-weight: 500;
+      color: #e6e6e6;
+      line-height: 1.45;
+    }
+
+    .lb-context {
+      margin-top: 2px;
       font-size: 13.5px;
       font-weight: 400;
       color: var(--muted);
-      line-height: 1.45;
-      max-width: 62ch;
+      line-height: 1.6;
+      max-width: 68ch;
     }
 
-    .lb-hint {
-      margin-top: 2px;
-      font-size: 11px;
-      font-weight: 400;
-      color: #666666;
+    .lb-drawer-side {
+      flex: 0 0 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
     }
 
-    .lb-hint .hint-touch {
-      display: none;
-    }
-
-    /* Badge combo on bottom-right: tactile 3D 2D/3D + dark flat subcategory */
     .lb-badges {
-      flex-shrink: 0;
       display: flex;
       align-items: center;
       gap: 6px;
-      padding-bottom: 2px;
     }
 
     .lb-cat-badge {
@@ -543,58 +691,69 @@
     .lb-cat-badge--2d {
       background-color: var(--orange);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
         0 2px 0 var(--orange-lip);
     }
 
     .lb-cat-badge--3d {
       background-color: var(--blue);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
         0 2px 0 var(--blue-lip);
     }
 
-    .lb-sub-badge {
+    .lb-tag-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 5px 10px;
       border-radius: 3px;
-      background-color: #1c1c1c;
-      border: 1px solid #383838;
-      color: #d4d4d4;
+      background-color: #262626;
+      border: 1px solid #3c3c3c;
+      color: #e0e0e0;
       font-family: 'Roboto', sans-serif;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.04em;
       line-height: 1;
       text-transform: uppercase;
-      white-space: nowrap;
+    }
+
+    .lb-meta-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: right;
+    }
+
+    .lb-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lb-meta-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7a7a7a;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .lb-meta-value {
+      font-size: 13px;
+      font-weight: 400;
+      color: #d8d8d8;
     }
 
     /* =====================================================================
-       7. MOBILE & TOUCH ADAPTATION (<= 640px)
+       7. ADAPTACIÓN MÓVIL Y TÁCTIL (<= 640px)
        ===================================================================== */
-    @media (hover: none) and (pointer: coarse) {
-      .lb-hint .hint-desktop {
-        display: none;
-      }
-      .lb-hint .hint-touch {
-        display: inline;
-      }
-    }
-
     @media (max-width: 640px) {
       :root {
-        --tile-size: 78vw;
-      }
-
-      .portfolio {
-        padding-top: 18px;
-      }
-
-      .sections-stack {
-        gap: 28px;
+        /* 1 imagen grande ocupa ~80% del ancho dejando asomar la siguiente */
+        --row-height: 76vw;
       }
 
       .toolbar {
@@ -615,40 +774,43 @@
         font-size: 13px;
       }
 
-      .strip {
-        scroll-snap-type: x proximity;
+      .social-footer {
+        justify-content: center;
+        padding: 24px 12px 8px;
+        gap: 16px;
       }
 
-      .tile {
-        scroll-snap-align: start;
+      .copy-toast {
+        right: 50%;
+        transform: translateX(50%) translateY(4px);
+      }
+
+      .copy-toast.is-visible {
+        transform: translateX(50%) translateY(0);
       }
 
       .lb-img {
         max-width: 96vw;
-        max-height: 68vh;
+        max-height: 84vh;
       }
 
-      .lb-info {
+      .lb-drawer-inner {
         flex-direction: column;
+        padding: 14px 16px 22px;
+        gap: 18px;
+      }
+
+      .lb-drawer-side {
+        flex: none;
+        width: 100%;
         align-items: flex-start;
-        gap: 10px;
-        padding: 10px 14px 16px;
       }
 
-      .lb-title {
-        font-size: 16px;
-      }
-
-      .lb-desc {
-        font-size: 13px;
-      }
-
-      .lb-badges {
-        align-self: flex-end;
-      }
-
-      .footer {
-        padding: 18px 14px 6px;
+      .lb-meta-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 14px 22px;
+        text-align: left;
       }
     }
   </style>
@@ -656,7 +818,7 @@
 <body>
   <main class="portfolio">
     <div class="sections-stack">
-      <!-- Section 1: 2D Toolbar + Seamless Square Strip -->
+      <!-- Tira 1: 2D -->
       <section class="gallery-section" aria-label="Galería 2D">
         <div class="toolbar toolbar--2d">
           <button
@@ -666,16 +828,16 @@
             aria-label="Mostrar todos los trabajos 2D"
           >2D</button>
           <div class="tabs" role="tablist" aria-label="Filtros 2D" id="tabs-2d">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="2d" data-sub="Todos">Todos</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2d" data-sub="Full">Full</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2d" data-sub="WIP">WIP</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2d" data-sub="OCs">OCs</button>
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="2D" data-tag="Todos">Todos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-tag="Full">Full</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-tag="WIP">WIP</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-tag="OCs">OCs</button>
           </div>
         </div>
         <div class="strip" id="strip-2d" aria-label="Obras 2D"></div>
       </section>
 
-      <!-- Section 2: 3D Toolbar + Seamless Square Strip -->
+      <!-- Tira 2: 3D -->
       <section class="gallery-section" aria-label="Galería 3D">
         <div class="toolbar toolbar--3d">
           <button
@@ -685,236 +847,346 @@
             aria-label="Mostrar todos los trabajos 3D"
           >3D</button>
           <div class="tabs" role="tablist" aria-label="Filtros 3D" id="tabs-3d">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="3d" data-sub="Todos">Todos</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3d" data-sub="FNaF">FNaF</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3d" data-sub="Fur">Fur</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3d" data-sub="Props">Props</button>
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="3D" data-tag="Todos">Todos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-tag="FNaF">FNaF</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-tag="Fur">Fur</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-tag="Props">Props</button>
           </div>
         </div>
         <div class="strip" id="strip-3d" aria-label="Obras 3D"></div>
       </section>
     </div>
 
-    <!-- Subtle minimal bottom-right footer links (no artist name) -->
-    <footer class="footer">
-      <a href="https://x.com/SuntinaArtista" target="_blank" rel="noopener noreferrer">X</a>
-      <span class="footer-sep">·</span>
-      <a href="https://discord.com" target="_blank" rel="noopener noreferrer">Discord</a>
-      <span class="footer-sep">·</span>
-      <a
-        href="https://docs.google.com/document/d/14oiIjrcVY6yuauM1U886-QpMQmeDpMKQhS_miDobPz4/edit?usp=sharing"
-        target="_blank"
-        rel="noopener noreferrer"
-      >Términos</a>
+    <!-- Footer minimalista de redes sociales -->
+    <footer class="social-footer" aria-label="Redes sociales">
+      <a class="social-link" id="link-x" href="https://x.com/SuntinaArtista" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+        <span>@SuntinaArtista</span>
+      </a>
+
+      <div class="discord-wrap">
+        <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span id="copy-toast-text">Copiado</span>
+        </div>
+        <button type="button" class="social-btn" id="btn-discord" aria-label="Copiar usuario de Discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+          </svg>
+          <span>Discord</span>
+        </button>
+      </div>
+
+      <a class="social-link" id="link-terms" href="https://docs.google.com/document/d/14oiIjrcVY6yuauM1U886-QpMQmeDpMKQhS_miDobPz4/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+        <span>Términos y Precios</span>
+      </a>
     </footer>
   </main>
 
-  <!-- Frameless Minimalist Lightbox (Bare Image + Interactive Zoom + Bottom Info) -->
+  <!-- Visor transparente minimalista (por defecto: solo foto + × + ↑) -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de obra">
-    <div class="lb-topbar">
-      <div class="lb-controls">
-        <button type="button" class="lb-btn" id="lb-zoom-out" aria-label="Alejar">−</button>
-        <button type="button" class="lb-btn lb-btn--pct" id="lb-zoom-reset" aria-label="Restablecer zoom">100%</button>
-        <button type="button" class="lb-btn" id="lb-zoom-in" aria-label="Acercar">+</button>
-      </div>
-      <div class="lb-controls">
-        <button type="button" class="lb-btn lb-btn--close" id="lb-close" aria-label="Cerrar">×</button>
-      </div>
-    </div>
+    <button type="button" class="lb-close" id="lb-close" aria-label="Cerrar visor">×</button>
 
     <div class="lb-stage" id="lb-stage">
       <img class="lb-img" id="lb-img" src="" alt="" draggable="false" />
     </div>
 
-    <div class="lb-info">
-      <div class="lb-meta">
-        <h2 class="lb-title" id="lb-title"></h2>
-        <p class="lb-desc" id="lb-desc"></p>
-        <p class="lb-hint">
-          <span class="hint-desktop">Rueda o doble clic para zoom</span>
-          <span class="hint-touch">Pellizcar o doble toque para zoom</span>
-        </p>
+    <button
+      type="button"
+      class="lb-arrow-trigger"
+      id="lb-arrow-up"
+      aria-label="Mostrar información del proyecto"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <polyline points="6 15 12 9 18 15" />
+      </svg>
+    </button>
+
+    <!-- Panel oscuro desplegable con toda la información y contexto -->
+    <aside class="lb-drawer" id="lb-drawer" aria-label="Información del proyecto">
+      <div class="lb-drawer-handle">
+        <button
+          type="button"
+          class="lb-drawer-close-arrow"
+          id="lb-arrow-down"
+          aria-label="Ocultar información del proyecto"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
       </div>
-      <div class="lb-badges">
-        <span class="lb-cat-badge lb-cat-badge--2d" id="lb-cat-badge">2D</span>
-        <span class="lb-sub-badge" id="lb-sub-badge"></span>
+
+      <div class="lb-drawer-inner">
+        <div class="lb-drawer-main">
+          <h2 class="lb-title" id="lb-title"></h2>
+          <p class="lb-desc" id="lb-desc"></p>
+          <p class="lb-context" id="lb-context"></p>
+        </div>
+
+        <div class="lb-drawer-side">
+          <div class="lb-badges">
+            <span class="lb-cat-badge lb-cat-badge--2d" id="lb-cat-badge">2D</span>
+            <span class="lb-tag-badge" id="lb-tag-badge"></span>
+          </div>
+
+          <div class="lb-meta-list">
+            <div class="lb-meta-item">
+              <span class="lb-meta-label">Año</span>
+              <span class="lb-meta-value" id="lb-year"></span>
+            </div>
+            <div class="lb-meta-item">
+              <span class="lb-meta-label">Software</span>
+              <span class="lb-meta-value" id="lb-software"></span>
+            </div>
+            <div class="lb-meta-item">
+              <span class="lb-meta-label">Formato</span>
+              <span class="lb-meta-value" id="lb-format"></span>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </aside>
   </div>
 
   <script>
+    /* =====================================================================
+       CONFIGURACIÓN DE ENLACES Y REDES (EDITABLE FÁCILMENTE)
+       ===================================================================== */
+    const X_URL = 'https://x.com/SuntinaArtista';
+    // Si ya usás el nuevo formato de Discord sin etiqueta, quitá '#8025'
+    const DISCORD_USER = 'suntina#8025';
+    const TERMS_URL = 'https://docs.google.com/document/d/14oiIjrcVY6yuauM1U886-QpMQmeDpMKQhS_miDobPz4/edit?usp=sharing';
+
+    document.getElementById('link-x').href = X_URL;
+    document.getElementById('link-terms').href = TERMS_URL;
+
     /**
-     * Neutral monochrome SVG data-URI placeholder generator.
-     * Creates clean, borderless square swatches with subtle geometric silhouettes
-     * so adjacent tiles sit flush at gap: 0px without visual noise.
+     * Generador de placeholders SVG monocromáticos (neutros, sin bordes de color).
+     * Respeta proporciones variadas (horizontal, cuadrada, vertical) para mostrar
+     * el comportamiento real del collage sin espacio.
      */
-    function crearPlaceholder(label, bg, fg, shapeType) {
-      const silhouettes = {
-        circle: `<circle cx="300" cy="272" r="92" fill="${fg}" fill-opacity="0.22"/><rect x="195" y="382" width="210" height="140" rx="90" fill="${fg}" fill-opacity="0.16"/>`,
-        diamond: `<polygon points="300,155 430,285 300,415 170,285" fill="${fg}" fill-opacity="0.18"/><circle cx="300" cy="285" r="46" fill="${fg}" fill-opacity="0.14"/>`,
-        blocks: `<rect x="175" y="170" width="120" height="120" fill="${fg}" fill-opacity="0.2"/><rect x="315" y="210" width="110" height="170" fill="${fg}" fill-opacity="0.15"/><rect x="195" y="310" width="100" height="90" fill="${fg}" fill-opacity="0.12"/>`,
-        arch: `<path d="M180,430 L180,260 A120,120 0 0,1 420,260 L420,430 Z" fill="${fg}" fill-opacity="0.16"/><circle cx="300" cy="235" r="52" fill="${fg}" fill-opacity="0.22"/>`,
-        cube: `<polygon points="300,165 425,235 300,305 175,235" fill="${fg}" fill-opacity="0.24"/><polygon points="175,235 300,305 300,445 175,375" fill="${fg}" fill-opacity="0.15"/><polygon points="425,235 300,305 300,445 425,375" fill="${fg}" fill-opacity="0.1"/>`,
-        rings: `<circle cx="300" cy="280" r="118" fill="${fg}" fill-opacity="0.1"/><circle cx="300" cy="280" r="68" fill="${fg}" fill-opacity="0.18"/>`,
-        hex: `<polygon points="300,160 412,225 412,355 300,420 188,355 188,225" fill="${fg}" fill-opacity="0.17"/>`
+    function crearPlaceholder(label, width, height, bg, fg, shapeType) {
+      const cx = width / 2;
+      const cy = height * 0.45;
+      const unit = Math.min(width, height);
+
+      const shapes = {
+        circle: `<circle cx="${cx}" cy="${cy}" r="${unit * 0.22}" fill="${fg}" fill-opacity="0.22"/><rect x="${cx - unit * 0.26}" y="${cy + unit * 0.26}" width="${unit * 0.52}" height="${unit * 0.28}" fill="${fg}" fill-opacity="0.14"/>`,
+        diamond: `<polygon points="${cx},${cy - unit * 0.26} ${cx + unit * 0.26},${cy} ${cx},${cy + unit * 0.26} ${cx - unit * 0.26},${cy}" fill="${fg}" fill-opacity="0.2"/>`,
+        blocks: `<rect x="${cx - unit * 0.34}" y="${cy - unit * 0.24}" width="${unit * 0.3}" height="${unit * 0.34}" fill="${fg}" fill-opacity="0.2"/><rect x="${cx + unit * 0.02}" y="${cy - unit * 0.14}" width="${unit * 0.32}" height="${unit * 0.4}" fill="${fg}" fill-opacity="0.15"/>`,
+        cube: `<polygon points="${cx},${cy - unit * 0.26} ${cx + unit * 0.26},${cy - unit * 0.12} ${cx},${cy + unit * 0.02} ${cx - unit * 0.26},${cy - unit * 0.12}" fill="${fg}" fill-opacity="0.26"/><polygon points="${cx - unit * 0.26},${cy - unit * 0.12} ${cx},${cy + unit * 0.02} ${cx},${cy + unit * 0.28} ${cx - unit * 0.26},${cy + unit * 0.14}" fill="${fg}" fill-opacity="0.16"/><polygon points="${cx + unit * 0.26},${cy - unit * 0.12} ${cx},${cy + unit * 0.02} ${cx},${cy + unit * 0.28} ${cx + unit * 0.26},${cy + unit * 0.14}" fill="${fg}" fill-opacity="0.1"/>`,
+        rings: `<circle cx="${cx}" cy="${cy}" r="${unit * 0.26}" fill="${fg}" fill-opacity="0.12"/><circle cx="${cx}" cy="${cy}" r="${unit * 0.14}" fill="${fg}" fill-opacity="0.22"/>`,
+        hex: `<polygon points="${cx},${cy - unit * 0.26} ${cx + unit * 0.22},${cy - unit * 0.13} ${cx + unit * 0.22},${cy + unit * 0.13} ${cx},${cy + unit * 0.26} ${cx - unit * 0.22},${cy + unit * 0.13} ${cx - unit * 0.22},${cy - unit * 0.13}" fill="${fg}" fill-opacity="0.18"/>`
       };
 
-      const shape = silhouettes[shapeType] || silhouettes.circle;
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
-        <rect width="600" height="600" fill="${bg}"/>
-        ${shape}
-        <text x="300" y="535" text-anchor="middle" font-family="Roboto, sans-serif" font-size="18" font-weight="500" fill="${fg}" fill-opacity="0.72" letter-spacing="1.2">${label}</text>
+      const fontSize = Math.max(18, Math.round(unit * 0.04));
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+        <rect width="${width}" height="${height}" fill="${bg}"/>
+        ${shapes[shapeType] || shapes.circle}
+        <text x="${cx}" y="${height - unit * 0.09}" text-anchor="middle" font-family="Roboto, sans-serif" font-size="${fontSize}" font-weight="500" fill="${fg}" fill-opacity="0.72" letter-spacing="1.2">${label}</text>
       </svg>`;
 
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
     /* =====================================================================
-       OBRAS — EDITÁ ESTE ARREGLO PARA CARGAR TUS IMÁGENES REALES
-       Solo reemplazá el valor de `src` por la ruta de tu archivo en tu repo
-       de GitHub Pages, por ejemplo:
-         src: "img/2d/obra-1.jpg"
-         src: "img/3d/modelo-1.png"
+       ARREGLO DE OBRAS — REEMPLAZÁ `src` CON TUS RUTAS REALES EN GITHUB PAGES
+       Ejemplo: src: 'img/2d/obra1.png'  |  src: 'img/3d/modelo1.png'
        ===================================================================== */
     const OBRAS = [
-      // ----------------------------- 2D (7) -----------------------------
+      // ----------------------------- 2D (6) -----------------------------
       {
-        id: "2d-01",
-        categoria: "2d",
-        sub: "Full",
-        titulo: "Full Body — Render 01",
-        descripcion: "Ilustración completa con sombreado detallado y alto contraste.",
-        src: crearPlaceholder("2D · Full 01", "#ecebe6", "#4f4f4b", "arch")
+        id: '2d-01',
+        category: '2D',
+        tag: 'Full',
+        title: 'Full Body — Render 01',
+        description: 'Ilustración de cuerpo completo con iluminación contrastada y acabados limpios.',
+        context: 'Pieza trabajada pensando en silueta clara y recorte sencillo para reutilizar en muestras de busto, medio cuerpo y cuerpo completo. Enfocado en el contraste de valores y lectura rápida de la pose.',
+        software: 'ibisPaint X',
+        year: '2026',
+        format: '2400 × 3000 px · PNG',
+        src: crearPlaceholder('2D · Full 01', 640, 800, '#3a3a3a', '#d8d8d8', 'circle')
       },
       {
-        id: "2d-02",
-        categoria: "2d",
-        sub: "OCs",
-        titulo: "Diseño de OC — Hoja",
-        descripcion: "Exploración de personaje original con vista principal y expresiones.",
-        src: crearPlaceholder("2D · OCs 01", "#c9c9c6", "#3d3d3a", "circle")
+        id: '2d-02',
+        category: '2D',
+        tag: 'WIP',
+        title: 'Boceto WIP — Expresión',
+        description: 'Línea suelta en proceso enfocada en gestualidad y carisma facial.',
+        context: 'Capturado durante la etapa inicial de boceto a partir de referencia del cliente. Se priorizó exagerar la ceja y la sonrisa pícara antes de pasar a limpieza y color.',
+        software: 'ibisPaint X',
+        year: '2026',
+        format: '1600 × 1200 px · WIP',
+        src: crearPlaceholder('2D · WIP 01', 900, 675, '#474747', '#e0e0e0', 'blocks')
       },
       {
-        id: "2d-03",
-        categoria: "2d",
-        sub: "WIP",
-        titulo: "Boceto WIP — Expresión",
-        descripcion: "Línea suelta en proceso priorizando personalidad y lectura facial.",
-        src: crearPlaceholder("2D · WIP 01", "#5a5e63", "#e2e4e6", "blocks")
+        id: '2d-03',
+        category: '2D',
+        tag: 'OCs',
+        title: 'Hoja de OC — Diseño Base',
+        description: 'Exploración de personaje original con vista principal y detalles clave.',
+        context: 'Desarrollo visual pensado para mantener consistencia en futuras comisiones: paleta definida, proporciones simples y rasgos fáciles de reconocer tanto en iconos como en stickers.',
+        software: 'ibisPaint X',
+        year: '2026',
+        format: '2000 × 2000 px · PNG',
+        src: crearPlaceholder('2D · OCs 01', 720, 720, '#555555', '#e6e6e6', 'diamond')
       },
       {
-        id: "2d-04",
-        categoria: "2d",
-        sub: "Full",
-        titulo: "Bust Shot — Render 02",
-        descripcion: "Retrato de busto a color completo con iluminación focal.",
-        src: crearPlaceholder("2D · Full 02", "#2e2f31", "#c8cacd", "diamond")
+        id: '2d-04',
+        category: '2D',
+        tag: 'Full',
+        title: 'Bust Shot — Render 02',
+        description: 'Retrato de busto a color completo con fondo plano de alto contraste.',
+        context: 'Encuadre pensado específicamente para foto de perfil en redes (X / Discord). Se trabajaron bordes nítidos alrededor de la silueta para que no pierda fuerza en tamaños chicos.',
+        software: 'ibisPaint X',
+        year: '2026',
+        format: '1800 × 1800 px · PNG',
+        src: crearPlaceholder('2D · Full 02', 700, 700, '#636363', '#efefef', 'rings')
       },
       {
-        id: "2d-05",
-        categoria: "2d",
-        sub: "OCs",
-        titulo: "Stickers OC",
-        descripcion: "Personaje recortado en estilo limpio y color plano.",
-        src: crearPlaceholder("2D · OCs 02", "#d6d4ce", "#474642", "rings")
+        id: '2d-05',
+        category: '2D',
+        tag: 'OCs',
+        title: 'Set de Stickers OC',
+        description: 'Poses rápidas a color plano con borde limpio listas para recorte.',
+        context: 'Estilo ágil pensado para acompañar promos, emotes o respuestas. Se simplifica la anatomía para priorizar expresiones claras y lectura inmediata.',
+        software: 'ibisPaint X',
+        year: '2026',
+        format: '2200 × 1500 px · PNG',
+        src: crearPlaceholder('2D · OCs 02', 920, 620, '#414141', '#dcdcdc', 'hex')
       },
       {
-        id: "2d-06",
-        categoria: "2d",
-        sub: "WIP",
-        titulo: "Estudio de Pose WIP",
-        descripcion: "Construcción rápida de silueta y gestualidad antes de entintar.",
-        src: crearPlaceholder("2D · WIP 02", "#47494c", "#d9dbde", "hex")
-      },
-      {
-        id: "2d-07",
-        categoria: "2d",
-        sub: "Full",
-        titulo: "Half Body — Render 03",
-        descripcion: "Medio cuerpo con acabados limpios y atmósfera contrastada.",
-        src: crearPlaceholder("2D · Full 03", "#e2e2e0", "#454543", "circle")
+        id: '2d-06',
+        category: '2D',
+        tag: 'WIP',
+        title: 'Estudio de Pose WIP',
+        description: 'Construcción rápida de volumen y actitud antes del entintado.',
+        context: 'Práctica de líneas de acción dinámicas sin rigidez, útil para aprobar encuadres rápido durante la etapa de revisión con el cliente.',
+        software: 'ibisPaint X',
+        year: '2026',
+        format: '1200 × 1600 px · WIP',
+        src: crearPlaceholder('2D · WIP 02', 580, 780, '#505050', '#e4e4e4', 'circle')
       },
 
-      // ----------------------------- 3D (7) -----------------------------
+      // ----------------------------- 3D (6) -----------------------------
       {
-        id: "3d-01",
-        categoria: "3d",
-        sub: "FNaF",
-        titulo: "Animatrónico — Clásico",
-        descripcion: "Modelo con jerarquía y pivotes ordenados listos para posar en C4D o .FBX.",
-        src: crearPlaceholder("3D · FNaF 01", "#2c2e30", "#c9ccd0", "cube")
+        id: '3d-01',
+        category: '3D',
+        tag: 'FNaF',
+        title: 'Animatrónico — Clásico',
+        description: 'Modelado de piezas rígidas con jerarquía y pivotes ordenados para posar.',
+        context: 'Construido de forma nativa en Cinema 4D con ejes separados en cada articulación. Permite posarlo directamente desde la jerarquía en C4D, .FBX o portado a .blend sin requerir controladores extra.',
+        software: 'Cinema 4D R20',
+        year: '2026',
+        format: '.C4D / .FBX / .OBJ',
+        src: crearPlaceholder('3D · FNaF 01', 640, 800, '#3a3a3a', '#d8d8d8', 'cube')
       },
       {
-        id: "3d-02",
-        categoria: "3d",
-        sub: "Fur",
-        titulo: "Head / Bust Orgánico",
-        descripcion: "Modelado estilizado en Cinema 4D con silueta de pelaje por bloques.",
-        src: crearPlaceholder("3D · Fur 01", "#d4d5d2", "#40413e", "arch")
+        id: '3d-02',
+        category: '3D',
+        tag: 'Fur',
+        title: 'Head / Bust Orgánico — Clay',
+        description: 'Vista en gris sin textura mostrando volumen y silueta del pelaje.',
+        context: 'Modelado estilizado tomando una vista ortográfica dibujada como base. El pelo está resuelto por bloques limpios para mantener buen perfil desde cualquier ángulo de cámara.',
+        software: 'Cinema 4D R20',
+        year: '2026',
+        format: '.C4D / .FBX',
+        src: crearPlaceholder('3D · Fur 01', 960, 620, '#474747', '#e0e0e0', 'circle')
       },
       {
-        id: "3d-03",
-        categoria: "3d",
-        sub: "Props",
-        titulo: "Prop Simple — Escena",
-        descripcion: "Accesorio optimizado con materiales base, listo para .FBX y .OBJ.",
-        src: crearPlaceholder("3D · Props 01", "#52555a", "#e1e3e6", "blocks")
+        id: '3d-03',
+        category: '3D',
+        tag: 'Props',
+        title: 'Prop Simple — Escena',
+        description: 'Accesorio optimizado con materiales base para renders o videojuegos.',
+        context: 'Geometría limpia y liviana pensada para acompañar personajes o decorar fondos. Entregable en formatos universales con pivote centrado en la base.',
+        software: 'Cinema 4D R20',
+        year: '2026',
+        format: '.FBX / .OBJ',
+        src: crearPlaceholder('3D · Props 01', 720, 720, '#555555', '#e6e6e6', 'blocks')
       },
       {
-        id: "3d-04",
-        categoria: "3d",
-        sub: "FNaF",
-        titulo: "Endoesqueleto — Detalle",
-        descripcion: "Piezas mecánicas internas modeladas con ejes separados por articulación.",
-        src: crearPlaceholder("3D · FNaF 02", "#e7e6e1", "#484844", "hex")
+        id: '3d-04',
+        category: '3D',
+        tag: 'FNaF',
+        title: 'Endoesqueleto — Detalle',
+        description: 'Piezas mecánicas internas modeladas con ejes independientes.',
+        context: 'Diseñado como módulo compatible para personajes estilo FNaF con piezas abiertas o desgastadas donde el interior queda visible en cámara.',
+        software: 'Cinema 4D R20',
+        year: '2026',
+        format: '.C4D / .FBX',
+        src: crearPlaceholder('3D · FNaF 02', 900, 660, '#636363', '#efefef', 'hex')
       },
       {
-        id: "3d-05",
-        categoria: "3d",
-        sub: "Fur",
-        titulo: "Full Body Fur — Clay",
-        descripcion: "Vista en gris sin textura mostrando limpieza del volumen y proporciones.",
-        src: crearPlaceholder("3D · Fur 02", "#3a3c3f", "#d2d4d8", "circle")
+        id: '3d-05',
+        category: '3D',
+        tag: 'Fur',
+        title: 'Full Body Fur — Base',
+        description: 'Proporciones de cuerpo completo en subdivisión limpia.',
+        context: 'Bloqueo anatómico estilizado preparado para color plano o texturizado pintado aparte. Mantiene una topología ordenada para facilitar futuras poses.',
+        software: 'Cinema 4D R20',
+        year: '2026',
+        format: '.C4D / .FBX / .OBJ',
+        src: crearPlaceholder('3D · Fur 02', 600, 780, '#414141', '#dcdcdc', 'diamond')
       },
       {
-        id: "3d-06",
-        categoria: "3d",
-        sub: "Props",
-        titulo: "Set de Props",
-        descripcion: "Conjunto de objetos estilizados para ambientación y renders.",
-        src: crearPlaceholder("3D · Props 02", "#c8cac7", "#3b3d3a", "diamond")
-      },
-      {
-        id: "3d-07",
-        categoria: "3d",
-        sub: "FNaF",
-        titulo: "Bust FNaF — Render",
-        descripcion: "Presentación con iluminación base sobre modelo nativo en Cinema 4D.",
-        src: crearPlaceholder("3D · FNaF 03", "#494c50", "#dcdee0", "rings")
+        id: '3d-06',
+        category: '3D',
+        tag: 'Props',
+        title: 'Set de Props — Colección',
+        description: 'Conjunto de objetos estilizados con estética cohesiva.',
+        context: 'Serie de props pensados para ambientar habitaciones, escritorios o escenarios completos manteniendo la misma densidad visual y escala.',
+        software: 'Cinema 4D R20',
+        year: '2026',
+        format: '.FBX / .OBJ',
+        src: crearPlaceholder('3D · Props 02', 920, 620, '#505050', '#e4e4e4', 'rings')
       }
     ];
 
     /* =====================================================================
-       STATE & DOM REFERENCES
+       ESTADO Y REFERENCIAS DEL DOM
        ===================================================================== */
     const activeFilters = {
-      "2d": "Todos",
-      "3d": "Todos"
+      '2D': 'Todos',
+      '3D': 'Todos'
     };
 
     const stripEls = {
-      "2d": document.getElementById("strip-2d"),
-      "3d": document.getElementById("strip-3d")
+      '2D': document.getElementById('strip-2d'),
+      '3D': document.getElementById('strip-3d')
     };
 
-    // Lightbox state
+    const lightbox = document.getElementById('lightbox');
+    const lbClose = document.getElementById('lb-close');
+    const lbStage = document.getElementById('lb-stage');
+    const lbImg = document.getElementById('lb-img');
+    const lbArrowUp = document.getElementById('lb-arrow-up');
+    const lbArrowDown = document.getElementById('lb-arrow-down');
+    const lbDrawer = document.getElementById('lb-drawer');
+
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc = document.getElementById('lb-desc');
+    const lbContext = document.getElementById('lb-context');
+    const lbCatBadge = document.getElementById('lb-cat-badge');
+    const lbTagBadge = document.getElementById('lb-tag-badge');
+    const lbYear = document.getElementById('lb-year');
+    const lbSoftware = document.getElementById('lb-software');
+    const lbFormat = document.getElementById('lb-format');
+
+    // Estado del visor y zoom silencioso (1x–4x)
     let lbItems = [];
     let lbIndex = 0;
-    let zoom = 1;
+    let isDrawerOpen = false;
+    let scale = 1;
     let panX = 0;
     let panY = 0;
-    const MIN_ZOOM = 1;
-    const MAX_ZOOM = 5;
+    const MIN_SCALE = 1;
+    const MAX_SCALE = 4;
 
     const pointers = new Map();
     let dragStartX = 0;
@@ -924,59 +1196,48 @@
     let swipeStartX = 0;
     let swipeStartY = 0;
     let pinchStartDist = 0;
-    let pinchStartZoom = 1;
+    let pinchStartScale = 1;
     let lastTapTime = 0;
     let stageMoved = false;
 
-    const lightbox = document.getElementById("lightbox");
-    const lbStage = document.getElementById("lb-stage");
-    const lbImg = document.getElementById("lb-img");
-    const lbTitle = document.getElementById("lb-title");
-    const lbDesc = document.getElementById("lb-desc");
-    const lbCatBadge = document.getElementById("lb-cat-badge");
-    const lbSubBadge = document.getElementById("lb-sub-badge");
-    const lbZoomOut = document.getElementById("lb-zoom-out");
-    const lbZoomReset = document.getElementById("lb-zoom-reset");
-    const lbZoomIn = document.getElementById("lb-zoom-in");
-    const lbClose = document.getElementById("lb-close");
-
     /* =====================================================================
-       RENDER STRIPS & FILTER TABS
+       RENDERIZADO DE TIRAS Y FILTROS
        ===================================================================== */
-    function getFilteredItems(cat) {
-      const sub = activeFilters[cat];
-      return OBRAS.filter((item) => item.categoria === cat && (sub === "Todos" || item.sub === sub));
+    function getFilteredItems(category) {
+      const tag = activeFilters[category];
+      return OBRAS.filter((item) => item.category === category && (tag === 'Todos' || item.tag === tag));
     }
 
-    function renderStrip(cat) {
-      const strip = stripEls[cat];
-      const items = getFilteredItems(cat);
-      strip.innerHTML = "";
+    function renderStrip(category) {
+      const strip = stripEls[category];
+      const items = getFilteredItems(category);
+      strip.innerHTML = '';
       strip.scrollLeft = 0;
 
       if (!items.length) {
-        const msg = document.createElement("p");
-        msg.className = "empty-msg";
-        msg.textContent = "Sin elementos en esta categoría.";
+        const msg = document.createElement('p');
+        msg.className = 'empty-msg';
+        msg.textContent = 'Sin obras en esta categoría.';
         strip.appendChild(msg);
         return;
       }
 
       items.forEach((obra, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tile";
-        btn.setAttribute("aria-label", obra.titulo);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile';
+        btn.setAttribute('aria-label', obra.title);
 
-        const img = document.createElement("img");
+        const img = document.createElement('img');
         img.src = obra.src;
-        img.alt = obra.titulo;
-        img.loading = "lazy";
-        img.decoding = "async";
+        img.alt = obra.title;
+        img.loading = 'lazy';
+        img.decoding = 'async';
 
         btn.appendChild(img);
-        btn.addEventListener("click", () => {
-          if (strip.dataset.dragged === "1") return;
+        btn.addEventListener('click', () => {
+          // Evita abrir la foto si el usuario solo estaba arrastrando la tira
+          if (strip.dataset.dragged === '1') return;
           openLightbox(items, idx);
         });
 
@@ -984,109 +1245,106 @@
       });
     }
 
-    function setFilter(cat, sub) {
-      activeFilters[cat] = sub;
-
-      const tabContainer = document.getElementById(`tabs-${cat}`);
-      tabContainer.querySelectorAll(".tab-btn").forEach((tab) => {
-        const isActive = tab.dataset.sub === sub;
-        tab.classList.toggle("is-active", isActive);
-        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+    function setFilter(category, tag) {
+      activeFilters[category] = tag;
+      const containerId = category === '2D' ? 'tabs-2d' : 'tabs-3d';
+      document.getElementById(containerId).querySelectorAll('.tab-btn').forEach((tab) => {
+        const isActive = tab.dataset.tag === tag;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
-
-      renderStrip(cat);
+      renderStrip(category);
     }
 
-    document.querySelectorAll(".tab-btn").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        setFilter(tab.dataset.cat, tab.dataset.sub);
+    document.querySelectorAll('.tab-btn').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        setFilter(tab.dataset.cat, tab.dataset.tag);
       });
     });
 
-    // Clicking "2D" or "3D" resets that section's filter back to "Todos"
-    document.getElementById("btn-reset-2d").addEventListener("click", () => setFilter("2d", "Todos"));
-    document.getElementById("btn-reset-3d").addEventListener("click", () => setFilter("3d", "Todos"));
+    // Botones 2D y 3D resetean su respectiva tira a "Todos"
+    document.getElementById('btn-reset-2d').addEventListener('click', () => setFilter('2D', 'Todos'));
+    document.getElementById('btn-reset-3d').addEventListener('click', () => setFilter('3D', 'Todos'));
 
     /* =====================================================================
-       HORIZONTAL STRIP SCROLLING (WHEEL + MOUSE DRAG, NO ARROWS)
+       SCROLL HORIZONTAL NATURAL (RUEDA, ARRASTRE CON MOUSE Y TOUCH)
        ===================================================================== */
     function initHorizontalStrip(strip) {
-      // Translate vertical mouse wheel into horizontal strip scrolling when overflowing
-      strip.addEventListener("wheel", (e) => {
+      // Mapea rueda vertical del mouse a scroll horizontal cuando hay desborde
+      strip.addEventListener('wheel', (e) => {
         if (strip.scrollWidth <= strip.clientWidth + 1) return;
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // Preserve native trackpad horizontal scroll
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 
-        const delta = e.deltaY;
         const atStart = strip.scrollLeft <= 0;
         const atEnd = Math.ceil(strip.scrollLeft + strip.clientWidth) >= strip.scrollWidth;
-
-        if ((delta < 0 && atStart) || (delta > 0 && atEnd)) {
-          return; // Allow natural vertical scroll at edges
-        }
+        if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;
 
         e.preventDefault();
-        strip.scrollLeft += delta;
+        strip.scrollLeft += e.deltaY;
       }, { passive: false });
 
-      // Click-and-drag horizontal scrolling (distinguishing >6px drag from click)
+      // Arrastre con mouse (umbral de 6px para distinguir clic de drag)
       let isDown = false;
       let startX = 0;
       let startScroll = 0;
       let didDrag = false;
 
-      strip.addEventListener("mousedown", (e) => {
+      strip.addEventListener('mousedown', (e) => {
         if (e.button !== 0) return;
         isDown = true;
         didDrag = false;
         startX = e.pageX;
         startScroll = strip.scrollLeft;
-        strip.classList.add("is-dragging");
+        strip.classList.add('is-dragging');
       });
 
-      window.addEventListener("mousemove", (e) => {
+      window.addEventListener('mousemove', (e) => {
         if (!isDown) return;
         const dx = e.pageX - startX;
-        if (Math.abs(dx) > 6) {
-          didDrag = true;
-        }
-        if (didDrag) {
-          strip.scrollLeft = startScroll - dx;
-        }
+        if (Math.abs(dx) > 6) didDrag = true;
+        if (didDrag) strip.scrollLeft = startScroll - dx;
       });
 
-      window.addEventListener("mouseup", () => {
+      window.addEventListener('mouseup', () => {
         if (!isDown) return;
         isDown = false;
-        strip.classList.remove("is-dragging");
-        strip.dataset.dragged = didDrag ? "1" : "0";
+        strip.classList.remove('is-dragging');
+        strip.dataset.dragged = didDrag ? '1' : '0';
         if (didDrag) {
-          setTimeout(() => {
-            strip.dataset.dragged = "0";
-          }, 50);
+          setTimeout(() => { strip.dataset.dragged = '0'; }, 50);
         }
       });
     }
 
-    initHorizontalStrip(stripEls["2d"]);
-    initHorizontalStrip(stripEls["3d"]);
+    initHorizontalStrip(stripEls['2D']);
+    initHorizontalStrip(stripEls['3D']);
 
     /* =====================================================================
-       FRAMELESS LIGHTBOX (ZOOM 1x–5x, PAN, PINCH, DOUBLE-TAP, SWIPE, KEYS)
+       VISOR TRANSPARENTE + DRAWER DESPLEGABLE (↑ / ↓)
        ===================================================================== */
     function openLightbox(items, index) {
       lbItems = items;
       lbIndex = index;
       updateLightboxContent();
       resetZoom();
-      lightbox.classList.add("is-open");
-      document.body.classList.add("lightbox-open");
+      setDrawerOpen(false);
+      lightbox.classList.add('is-open');
+      document.documentElement.classList.add('lightbox-open');
+      document.body.classList.add('lightbox-open');
     }
 
     function closeLightbox() {
-      lightbox.classList.remove("is-open");
-      document.body.classList.remove("lightbox-open");
+      setDrawerOpen(false);
+      lightbox.classList.remove('is-open');
+      document.documentElement.classList.remove('lightbox-open');
+      document.body.classList.remove('lightbox-open');
       pointers.clear();
-      lbStage.classList.remove("is-dragging");
+      lbStage.classList.remove('is-dragging');
+    }
+
+    function setDrawerOpen(open) {
+      isDrawerOpen = open;
+      lightbox.classList.toggle('is-drawer-open', open);
     }
 
     function updateLightboxContent() {
@@ -1094,14 +1352,18 @@
       if (!obra) return;
 
       lbImg.src = obra.src;
-      lbImg.alt = obra.titulo;
-      lbTitle.textContent = obra.titulo;
-      lbDesc.textContent = obra.descripcion;
-      lbSubBadge.textContent = obra.sub.toUpperCase();
+      lbImg.alt = obra.title;
+      lbTitle.textContent = obra.title;
+      lbDesc.textContent = obra.description;
+      lbContext.textContent = obra.context;
+      lbTagBadge.textContent = obra.tag.toUpperCase();
+      lbYear.textContent = obra.year;
+      lbSoftware.textContent = obra.software;
+      lbFormat.textContent = obra.format;
 
-      const is2d = obra.categoria === "2d";
-      lbCatBadge.textContent = is2d ? "2D" : "3D";
-      lbCatBadge.className = `lb-cat-badge ${is2d ? "lb-cat-badge--2d" : "lb-cat-badge--3d"}`;
+      const is2d = obra.category === '2D';
+      lbCatBadge.textContent = is2d ? '2D' : '3D';
+      lbCatBadge.className = `lb-cat-badge ${is2d ? 'lb-cat-badge--2d' : 'lb-cat-badge--3d'}`;
     }
 
     function stepLightbox(delta) {
@@ -1111,84 +1373,113 @@
       updateLightboxContent();
     }
 
+    lbArrowUp.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDrawerOpen(true);
+    });
+
+    lbArrowDown.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDrawerOpen(false);
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+
+    // Gesto táctil swipe-up sobre la flecha ↑ para abrir el panel
+    let triggerTouchY = 0;
+    lbArrowUp.addEventListener('touchstart', (e) => {
+      if (e.touches[0]) triggerTouchY = e.touches[0].clientY;
+    }, { passive: true });
+    lbArrowUp.addEventListener('touchmove', (e) => {
+      if (e.touches[0] && triggerTouchY - e.touches[0].clientY > 18) {
+        setDrawerOpen(true);
+      }
+    }, { passive: true });
+
+    /* =====================================================================
+       ZOOM SILENCIOSO (1x–4x · RUEDA AL CURSOR · DOBLE CLIC · PINCH · PAN)
+       ===================================================================== */
     function clampPan() {
-      if (zoom <= 1) {
+      if (scale <= 1) {
         panX = 0;
         panY = 0;
         return;
       }
       const rect = lbStage.getBoundingClientRect();
-      const maxX = Math.max(0, (rect.width * (zoom - 1)) / 2);
-      const maxY = Math.max(0, (rect.height * (zoom - 1)) / 2);
+      const maxX = Math.max(0, (rect.width * (scale - 1)) / 2);
+      const maxY = Math.max(0, (rect.height * (scale - 1)) / 2);
       panX = Math.max(-maxX, Math.min(maxX, panX));
       panY = Math.max(-maxY, Math.min(maxY, panY));
     }
 
-    function renderZoom() {
+    function applyTransform() {
       clampPan();
-      lbImg.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoom})`;
-      lbZoomReset.textContent = `${Math.round(zoom * 100)}%`;
-      lbStage.classList.toggle("is-zoomed", zoom > 1.01);
-    }
-
-    function setZoom(next) {
-      zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, next));
-      if (zoom <= 1.01) {
-        zoom = 1;
-        panX = 0;
-        panY = 0;
-      }
-      renderZoom();
+      lbImg.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${scale})`;
+      lbStage.classList.toggle('is-zoomed', scale > 1.01);
     }
 
     function resetZoom() {
-      zoom = 1;
+      scale = 1;
       panX = 0;
       panY = 0;
-      renderZoom();
+      applyTransform();
     }
 
-    function toggleDoubleZoom() {
-      if (zoom > 1.05) {
+    function zoomAtPoint(nextScale, clientX, clientY) {
+      const clamped = Math.max(MIN_SCALE, Math.min(MAX_SCALE, nextScale));
+      if (clamped <= 1.01) {
+        resetZoom();
+        return;
+      }
+      const rect = lbStage.getBoundingClientRect();
+      const offsetX = clientX - (rect.left + rect.width / 2);
+      const offsetY = clientY - (rect.top + rect.height / 2);
+      const ratio = clamped / scale;
+
+      panX = offsetX - (offsetX - panX) * ratio;
+      panY = offsetY - (offsetY - panY) * ratio;
+      scale = clamped;
+      applyTransform();
+    }
+
+    // Rueda del mouse: zoom suave hacia el cursor
+    lbStage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+      zoomAtPoint(scale * factor, e.clientX, e.clientY);
+    }, { passive: false });
+
+    // Doble clic en PC: alterna zoom 1x <-> 2.2x
+    lbStage.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      if (scale > 1.05) {
         resetZoom();
       } else {
-        setZoom(2.2);
+        zoomAtPoint(2.2, e.clientX, e.clientY);
       }
-    }
+    });
 
-    lbZoomIn.addEventListener("click", () => setZoom(zoom + 0.5));
-    lbZoomOut.addEventListener("click", () => setZoom(zoom - 0.5));
-    lbZoomReset.addEventListener("click", resetZoom);
-    lbClose.addEventListener("click", closeLightbox);
-
-    // Clicking dark backdrop outside image closes lightbox when not zoomed
-    lbStage.addEventListener("click", (e) => {
+    // Clic sobre el área vacía/foto: cierra drawer si está abierto; si no, cierra el visor al tocar el fondo
+    lbStage.addEventListener('click', (e) => {
       if (stageMoved) return;
-      if (e.target === lbStage && zoom === 1) {
+      if (isDrawerOpen) {
+        setDrawerOpen(false);
+        return;
+      }
+      if (e.target === lbStage && scale === 1) {
         closeLightbox();
       }
     });
 
-    // Mouse wheel zoom on bare image
-    lbStage.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      setZoom(zoom + (e.deltaY < 0 ? 0.35 : -0.35));
-    }, { passive: false });
-
-    // Double-click zoom toggle on desktop
-    lbStage.addEventListener("dblclick", (e) => {
-      e.preventDefault();
-      toggleDoubleZoom();
-    });
-
-    // Pointer events for drag-to-pan, pinch-to-zoom, double-tap & swipe navigation
-    lbStage.addEventListener("pointerdown", (e) => {
+    // Pointer events para arrastre (pan), pellizco (pinch), doble toque y swipe horizontal
+    lbStage.addEventListener('pointerdown', (e) => {
       stageMoved = false;
 
-      if (e.pointerType === "touch" && pointers.size === 0) {
+      if (e.pointerType === 'touch' && pointers.size === 0) {
         const now = Date.now();
         if (now - lastTapTime < 280) {
-          toggleDoubleZoom();
+          if (scale > 1.05) resetZoom();
+          else zoomAtPoint(2.2, e.clientX, e.clientY);
           lastTapTime = 0;
           return;
         }
@@ -1205,16 +1496,16 @@
         swipeStartY = e.clientY;
         startPanX = panX;
         startPanY = panY;
-        if (zoom > 1) lbStage.classList.add("is-dragging");
+        if (scale > 1) lbStage.classList.add('is-dragging');
       } else if (pointers.size === 2) {
         const pts = Array.from(pointers.values());
         pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        pinchStartZoom = zoom;
-        lbStage.classList.add("is-dragging");
+        pinchStartScale = scale;
+        lbStage.classList.add('is-dragging');
       }
     });
 
-    lbStage.addEventListener("pointermove", (e) => {
+    lbStage.addEventListener('pointermove', (e) => {
       if (!pointers.has(e.pointerId)) return;
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
@@ -1223,23 +1514,25 @@
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         if (pinchStartDist > 0) {
           stageMoved = true;
-          setZoom(pinchStartZoom * (dist / pinchStartDist));
+          const midX = (pts[0].x + pts[1].x) / 2;
+          const midY = (pts[0].y + pts[1].y) / 2;
+          zoomAtPoint(pinchStartScale * (dist / pinchStartDist), midX, midY);
         }
-      } else if (pointers.size === 1 && zoom > 1) {
+      } else if (pointers.size === 1 && scale > 1) {
         const dx = e.clientX - dragStartX;
         const dy = e.clientY - dragStartY;
         if (Math.hypot(dx, dy) > 4) stageMoved = true;
         panX = startPanX + dx;
         panY = startPanY + dy;
-        renderZoom();
+        applyTransform();
       }
     });
 
     function onPointerEnd(e) {
       if (!pointers.has(e.pointerId)) return;
 
-      // Swipe left/right to navigate when zoom === 1
-      if (pointers.size === 1 && zoom === 1) {
+      // Swipe lateral para cambiar de obra cuando zoom === 1
+      if (pointers.size === 1 && scale === 1) {
         const dx = e.clientX - swipeStartX;
         const dy = e.clientY - swipeStartY;
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
@@ -1250,30 +1543,87 @@
 
       pointers.delete(e.pointerId);
       if (pointers.size < 2) pinchStartDist = 0;
-      if (pointers.size === 0) lbStage.classList.remove("is-dragging");
+      if (pointers.size === 0) lbStage.classList.remove('is-dragging');
     }
 
-    lbStage.addEventListener("pointerup", onPointerEnd);
-    lbStage.addEventListener("pointercancel", onPointerEnd);
+    lbStage.addEventListener('pointerup', onPointerEnd);
+    lbStage.addEventListener('pointercancel', onPointerEnd);
 
-    // Keyboard shortcuts
-    document.addEventListener("keydown", (e) => {
-      if (!lightbox.classList.contains("is-open")) return;
-      if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowLeft") stepLightbox(-1);
-      else if (e.key === "ArrowRight") stepLightbox(1);
-      else if (e.key === "+" || e.key === "=") setZoom(zoom + 0.5);
-      else if (e.key === "-") setZoom(zoom - 0.5);
-      else if (e.key === "0") resetZoom();
+    // Atajos de teclado
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('is-open')) return;
+
+      if (e.key === 'Escape') {
+        if (isDrawerOpen) setDrawerOpen(false);
+        else closeLightbox();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setDrawerOpen(true);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setDrawerOpen(false);
+      } else if (e.key === 'ArrowLeft') {
+        stepLightbox(-1);
+      } else if (e.key === 'ArrowRight') {
+        stepLightbox(1);
+      }
     });
 
-    window.addEventListener("resize", () => {
-      if (lightbox.classList.contains("is-open")) renderZoom();
+    window.addEventListener('resize', () => {
+      if (lightbox.classList.contains('is-open')) applyTransform();
     });
 
-    // Initial render
-    renderStrip("2d");
-    renderStrip("3d");
+    /* =====================================================================
+       COPIAR USUARIO DE DISCORD AL PORTAPAPELES + MINI TOAST
+       ===================================================================== */
+    const btnDiscord = document.getElementById('btn-discord');
+    const copyToast = document.getElementById('copy-toast');
+    const copyToastText = document.getElementById('copy-toast-text');
+    let toastTimer = null;
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('Error al copiar:', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showCopyToast(text) {
+      copyToastText.textContent = `Copiado: ${text}`;
+      copyToast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        copyToast.classList.remove('is-visible');
+      }, 2200);
+    }
+
+    btnDiscord.addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(DISCORD_USER)
+          .then(() => showCopyToast(DISCORD_USER))
+          .catch(() => {
+            fallbackCopy(DISCORD_USER);
+            showCopyToast(DISCORD_USER);
+          });
+      } else {
+        fallbackCopy(DISCORD_USER);
+        showCopyToast(DISCORD_USER);
+      }
+    });
+
+    // Render inicial
+    renderStrip('2D');
+    renderStrip('3D');
   </script>
 </body>
 </html>
