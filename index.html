@@ -41,7 +41,7 @@
       padding: 0;
     }
 
-    html, body {
+    html {
       width: 100%;
       min-height: 100%;
       background-color: var(--bg);
@@ -50,7 +50,16 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Roboto', sans-serif;
+      overflow-x: clip;
     }
 
     /* Bloquea scroll de fondo cuando el visor o la vista de proceso están abiertos */
@@ -73,11 +82,13 @@
     .portfolio {
       width: 100%;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding-top: clamp(14px, 2.4vh, 26px);
       padding-bottom: 20px;
+      overflow-x: clip;
     }
 
     .sections-stack {
@@ -170,7 +181,7 @@
         0 2px 0 var(--blue-lip);
     }
 
-    /* Pestañas planas mate + línea inferior sólida 2px */
+    /* Pestañas planas mate + línea inferior sólida 2px (ancho reservado en bold) */
     .tabs {
       display: flex;
       align-items: center;
@@ -180,6 +191,10 @@
 
     .tab-btn {
       flex: 0 0 auto;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       height: 34px;
       padding: 0 13px;
       border: 0;
@@ -196,6 +211,18 @@
       user-select: none;
       -webkit-user-select: none;
       transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    /* Reserva invisiblemente el ancho en negrita para evitar desplazamientos */
+    .tab-btn::after {
+      content: attr(data-label);
+      font-weight: 700;
+      height: 0;
+      line-height: 0;
+      visibility: hidden;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
     }
 
     .tab-btn:hover {
@@ -222,7 +249,7 @@
     }
 
     /* =====================================================================
-       4. COLLAGE PEGADO (GAP: 0 · ASPECT-RATIO REAL · SHIMMER · HOVER FOCUS)
+       4. COLLAGE PEGADO (GAP: 0 · FUNDIDO CRUZADO · SHIMMER · HOVER FOCUS)
        ===================================================================== */
     @keyframes shimmerSweep {
       0% { background-position: -200% 0; }
@@ -269,9 +296,18 @@
       opacity: 1;
     }
 
-    .collage-strip {
+    /* Contenedor fijo para el fundido cruzado (nunca pasa por negro) */
+    .collage-viewport {
+      position: relative;
       width: 100%;
       height: var(--row-height);
+      overflow: hidden;
+      background-color: var(--bg);
+    }
+
+    .collage-strip {
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: row;
       flex-wrap: nowrap;
@@ -285,22 +321,48 @@
       -ms-overflow-style: none;
       -webkit-overflow-scrolling: touch;
       cursor: grab;
-
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 150ms ease, transform 150ms ease;
-      will-change: opacity, transform;
-    }
-
-    /* Estado intermedio al cambiar de grupo: oculta suave antes de reemplazar */
-    .collage-strip.is-switching {
-      opacity: 0;
-      transform: translateY(4px);
-      pointer-events: none;
     }
 
     .collage-strip::-webkit-scrollbar {
       display: none;
+    }
+
+    .collage-viewport .collage-strip:not(.collage-ghost) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .collage-viewport .collage-ghost {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg);
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+
+    .collage-viewport .collage-ghost.is-fading-out {
+      opacity: 0;
+    }
+
+    .collage-viewport .collage-ghost .shimmer-box {
+      animation: none;
+      background-image: none;
+    }
+
+    .collage-viewport .collage-ghost .collage-item {
+      filter: brightness(1);
+      transition: none;
+    }
+
+    .collage-viewport .collage-ghost .shimmer-box.is-loaded img {
+      opacity: 1;
+      transition: none;
     }
 
     .collage-strip.is-dragging {
@@ -346,15 +408,15 @@
 
     /* Efecto Focus SOLO en PC con cursor fino */
     @media (hover: hover) and (pointer: fine) {
-      .collage-strip:not(.is-switching):hover .collage-item {
+      .collage-strip:not(.collage-ghost):hover .collage-item {
         filter: brightness(0.42);
       }
 
-      .collage-strip:not(.is-switching):hover .collage-item:hover {
+      .collage-strip:not(.collage-ghost):hover .collage-item:hover {
         filter: brightness(1);
       }
 
-      .collage-strip:not(.is-switching):hover .collage-item:hover img {
+      .collage-strip:not(.collage-ghost):hover .collage-item:hover img {
         transform: scale(1.03);
       }
     }
@@ -453,11 +515,13 @@
     }
 
     /* =====================================================================
-       6. VISOR TIPO "DESPEGUE" (TRANSPARENTE, BLUR, SWIPE, CAJÓN ↑ 180°)
+       6. VISOR TIPO "DESPEGUE" (CENTRADO SIMÉTRICO, BLUR, SWIPE, CAJÓN ↑ 180°)
        ===================================================================== */
     .lightbox {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 1000;
       background-color: rgba(0, 0, 0, 0.56);
       backdrop-filter: blur(0px);
@@ -529,10 +593,12 @@
       opacity: 1;
     }
 
-    /* Escenario donde flota la imagen sin marco */
+    /* Escenario completo donde flota la imagen sin marco */
     .lb-stage {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 5;
       display: flex;
       align-items: center;
@@ -552,11 +618,16 @@
       cursor: grabbing;
     }
 
+    /* Padding simétrico respecto a los controles superior e inferior */
     .lb-img-wrap {
+      width: 100%;
+      height: 100%;
+      padding: 56px 24px;
       display: flex;
       align-items: center;
       justify-content: center;
       transform: scale(0.94);
+      transform-origin: center center;
       opacity: 0;
       transition:
         transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -575,10 +646,13 @@
     }
 
     .lb-img {
-      max-width: 92vw;
-      max-height: 86vh;
+      max-width: 100%;
+      max-height: 100%;
+      min-width: 0;
+      min-height: 0;
       width: auto;
       height: auto;
+      margin: 0;
       object-fit: contain;
       display: block;
       border: 0;
@@ -595,9 +669,9 @@
       transition: none;
     }
 
-    /* Flecha ↑ inferior centrada que rota 180° y sube con el cajón */
+    /* Flecha ↑ inferior centrada (anclada al mismo marco que .lightbox) */
     .lb-arrow-btn {
-      position: fixed;
+      position: absolute;
       left: 50%;
       bottom: 14px;
       z-index: 40;
@@ -645,12 +719,13 @@
 
     /* Cajón oscuro opaco inferior */
     .lb-drawer {
-      position: fixed;
+      position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 32;
       max-height: 56vh;
+      max-height: 56dvh;
       overflow-y: auto;
       background-color: var(--surface-dark);
       border-top: 1px solid var(--surface-border);
@@ -803,6 +878,8 @@
     .process-view {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 1200;
       background-color: var(--bg);
       overflow-y: auto;
@@ -981,6 +1058,8 @@
     .sub-lightbox {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 1400;
       background-color: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(8px);
@@ -988,7 +1067,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 56px 24px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -1002,8 +1081,10 @@
     }
 
     .sub-lightbox img {
-      max-width: 94vw;
-      max-height: 90vh;
+      max-width: 100%;
+      max-height: 100%;
+      min-width: 0;
+      min-height: 0;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -1051,9 +1132,12 @@
         transform: translateX(50%) translateY(0);
       }
 
-      .lb-img {
-        max-width: 96vw;
-        max-height: 84vh;
+      .lb-img-wrap {
+        padding: 56px 12px;
+      }
+
+      .sub-lightbox {
+        padding: 56px 12px;
       }
 
       .lb-drawer-inner {
@@ -1082,17 +1166,19 @@
         <div class="toolbar">
           <div class="cat-badge cat-badge--2d" aria-hidden="true">2D</div>
           <div class="tabs" role="tablist" aria-label="Filtros 2D" id="tabs-2d">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="2D" data-sub="todos">Todos</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="full_body">Full Body</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="bust_shot">Bust Shot</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="half_body">Half Body</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="ref_ocs">Ref. OCs</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="chibis">Chibis</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="emotes">Emotes</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="stickers">Stickers</button>
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="2D" data-sub="todos" data-label="Todos">Todos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="full_body" data-label="Full Body">Full Body</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="bust_shot" data-label="Bust Shot">Bust Shot</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="half_body" data-label="Half Body">Half Body</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="ref_ocs" data-label="Ref. OCs">Ref. OCs</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="chibis" data-label="Chibis">Chibis</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="emotes" data-label="Emotes">Emotes</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="stickers" data-label="Stickers">Stickers</button>
           </div>
         </div>
-        <div class="collage-strip" id="strip-2d" aria-label="Obras 2D"></div>
+        <div class="collage-viewport" id="vp-2d">
+          <div class="collage-strip" id="strip-2d" aria-label="Obras 2D"></div>
+        </div>
       </section>
 
       <!-- SECCIÓN 3D -->
@@ -1100,14 +1186,16 @@
         <div class="toolbar">
           <div class="cat-badge cat-badge--3d" aria-hidden="true">3D</div>
           <div class="tabs" role="tablist" aria-label="Filtros 3D" id="tabs-3d">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="3D" data-sub="todos">Todos</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="prop_simple">Prop Simple</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="prop_complejo">Prop Complejo</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="full_body_fnaf">Full Body FNaF</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="full_body_organico">Full Body Orgánico</button>
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="3D" data-sub="todos" data-label="Todos">Todos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="prop_simple" data-label="Prop Simple">Prop Simple</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="prop_complejo" data-label="Prop Complejo">Prop Complejo</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="full_body_fnaf" data-label="Full Body FNaF">Full Body FNaF</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="full_body_organico" data-label="Full Body Orgánico">Full Body Orgánico</button>
           </div>
         </div>
-        <div class="collage-strip" id="strip-3d" aria-label="Obras 3D"></div>
+        <div class="collage-viewport" id="vp-3d">
+          <div class="collage-strip" id="strip-3d" aria-label="Obras 3D"></div>
+        </div>
       </section>
     </div>
 
@@ -1211,9 +1299,9 @@
       </div>
 
       <div class="pv-tabs-row" role="tablist" aria-label="Etapas del proceso" id="pv-tabs">
-        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-stage="terminado">Terminado</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-stage="proceso">Proceso</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-stage="boceto">Boceto</button>
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-stage="terminado" data-label="Terminado">Terminado</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-stage="proceso" data-label="Proceso">Proceso</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-stage="boceto" data-label="Boceto">Boceto</button>
       </div>
     </header>
 
@@ -1754,10 +1842,19 @@
        ESTADO GLOBAL Y REFERENCIAS
        ===================================================================== */
     const activeFilters = { '2D': 'todos', '3D': 'todos' };
+    const viewportEls = {
+      '2D': document.getElementById('vp-2d'),
+      '3D': document.getElementById('vp-3d')
+    };
     const stripEls = {
       '2D': document.getElementById('strip-2d'),
       '3D': document.getElementById('strip-3d')
     };
+
+    // Respaldo automático de data-label si agregás pestañas nuevas en HTML
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent.trim();
+    });
 
     const lightbox = document.getElementById('lightbox');
     const lbCounter = document.getElementById('lb-counter');
@@ -1816,7 +1913,7 @@
     let stageMoved = false;
 
     /* =====================================================================
-       UTILIDADES SEGURAS (HASH, SCROLL LOCK, LAZY LOAD)
+       UTILIDADES SEGURAS (HASH, SCROLL LOCK, CACHÉ DE CARGA)
        ===================================================================== */
     function safeSetHash(hashValue) {
       try {
@@ -1843,14 +1940,20 @@
       document.body.classList.toggle('overlay-open', locked);
     }
 
+    const loadedSrcs = new Set();
+
     function attachShimmerLoad(wrapper, img) {
-      const markLoaded = () => wrapper.classList.add('is-loaded');
-      if (img.complete && img.naturalWidth > 0) {
-        markLoaded();
-      } else {
-        img.addEventListener('load', markLoaded, { once: true });
-        img.addEventListener('error', markLoaded, { once: true });
+      if (loadedSrcs.has(img.src) || (img.complete && img.naturalWidth > 0)) {
+        loadedSrcs.add(img.src);
+        wrapper.classList.add('is-loaded');
+        return;
       }
+      const markLoaded = () => {
+        loadedSrcs.add(img.src);
+        wrapper.classList.add('is-loaded');
+      };
+      img.addEventListener('load', markLoaded, { once: true });
+      img.addEventListener('error', markLoaded, { once: true });
     }
 
     function clearStepTimers() {
@@ -1859,7 +1962,7 @@
     }
 
     /* =====================================================================
-       COLLAGE: RENDER, FILTRO SUAVE (SIN SALTOS) Y SCROLL HORIZONTAL FLUIDO
+       COLLAGE: RENDER CON FUNDIDO CRUZADO (SIN PARPADEO NI BAJÓN A NEGRO)
        ===================================================================== */
     function getFilteredItems(categoria) {
       const sub = activeFilters[categoria];
@@ -1867,39 +1970,55 @@
     }
 
     const switchTimers = { '2D': null, '3D': null };
+    const switchGen = { '2D': 0, '3D': 0 };
 
     function renderStrip(categoria, animateSwitch = false) {
+      const vp = viewportEls[categoria];
       const strip = stripEls[categoria];
       const items = getFilteredItems(categoria);
+      const gen = ++switchGen[categoria];
 
       if (switchTimers[categoria]) {
         clearTimeout(switchTimers[categoria]);
         switchTimers[categoria] = null;
       }
 
+      const prevGhost = vp.querySelector('.collage-ghost');
+      if (prevGhost) prevGhost.remove();
+
       if (!animateSwitch) {
-        strip.classList.remove('is-switching');
-        pintarStrip(strip, items);
+        pintarStrip(strip, items, false);
         return;
       }
 
-      // 1. Oculta suave toda la tira (mantiene altura fija --row-height)
-      strip.classList.add('is-switching');
+      // 1. Copia visual de las fotos actuales por encima
+      const savedScroll = strip.scrollLeft;
+      const ghost = strip.cloneNode(true);
+      ghost.removeAttribute('id');
+      ghost.className = 'collage-strip collage-ghost';
+      ghost.setAttribute('aria-hidden', 'true');
+      vp.appendChild(ghost);
+      ghost.scrollLeft = savedScroll;
 
-      // 2. Cuando termina el fade-out (150ms), reemplaza y vuelve a mostrar suave
-      switchTimers[categoria] = setTimeout(() => {
-        switchTimers[categoria] = null;
-        pintarStrip(strip, items);
+      // 2. Dibuja las fotos nuevas debajo de inmediato (sin hueco negro)
+      pintarStrip(strip, items, true);
 
+      // 3. Desvanece la copia vieja encima de las nuevas
+      requestAnimationFrame(() => {
+        if (switchGen[categoria] !== gen) return;
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            strip.classList.remove('is-switching');
-          });
+          if (switchGen[categoria] !== gen) return;
+          ghost.classList.add('is-fading-out');
+          switchTimers[categoria] = setTimeout(() => {
+            if (switchGen[categoria] !== gen) return;
+            ghost.remove();
+            switchTimers[categoria] = null;
+          }, 220);
         });
-      }, 150);
+      });
     }
 
-    function pintarStrip(strip, items) {
+    function pintarStrip(strip, items, isSwitch = false) {
       strip.innerHTML = '';
       strip.scrollLeft = 0;
 
@@ -1924,8 +2043,8 @@
         img.width = obra.w;
         img.height = obra.h;
         img.draggable = false;
-        img.loading = 'lazy';
-        img.decoding = 'async';
+        img.loading = isSwitch ? 'eager' : 'lazy';
+        img.decoding = isSwitch ? 'sync' : 'async';
 
         attachShimmerLoad(btn, img);
         btn.appendChild(img);
