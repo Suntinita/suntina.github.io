@@ -1871,9 +1871,31 @@
       return OBRAS.filter((item) => item.categoria === categoria && (sub === 'todos' || item.subcategoria === sub));
     }
 
+   const switchTimers = {};
+
     function renderStrip(categoria, animateEnter = false) {
       const strip = stripEls[categoria];
       const items = getFilteredItems(categoria);
+
+      if (!animateEnter) {
+        pintarStrip(strip, items, categoria, animateEnter);
+        return;
+      }
+
+      if (switchTimers[categoria]) clearTimeout(switchTimers[categoria]);
+      if (strip.offsetHeight > 0) strip.style.minHeight = `${strip.offsetHeight}px`;
+      strip.classList.add('is-switching');
+
+      switchTimers[categoria] = setTimeout(() => {
+        pintarStrip(strip, items, categoria, animateEnter);
+        requestAnimationFrame(() => {
+          strip.classList.remove('is-switching');
+          setTimeout(() => { strip.style.minHeight = ''; }, 180);
+        });
+      }, 150);
+    }
+
+    function pintarStrip(strip, items, categoria, animateEnter) {
       strip.innerHTML = '';
       strip.scrollLeft = 0;
 
