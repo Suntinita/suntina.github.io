@@ -1062,6 +1062,30 @@
         grid-template-columns: 1fr;
       }
     }
+    /* Tira con transición suave y altura mínima para evitar saltos */
+.strip {
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  will-change: opacity, transform;
+}
+
+/* Estado intermedio al cambiar de filtro */
+.strip.is-switching {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}
+
+/* Entrada sutil de cada foto */
+.strip-item {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.strip.is-switching .strip-item {
+  opacity: 0;
+  transform: scale(0.985);
+}
   </style>
 </head>
 <body>
