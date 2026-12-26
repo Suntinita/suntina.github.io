@@ -3,70 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>SunTina — Portafolio 2D &amp; 3D</title>
-  <meta name="description" content="Portafolio de ilustración 2D y modelado 3D de SunTina (@SuntinaArtista). Galería interactiva estilo Google Fotos con zoom y detalles de cada obra." />
+  <title>Portafolio 2D &amp; 3D</title>
 
-  <!-- Tipografías Google Fonts: Space Grotesk (títulos/UI) + Inter (descripciones) -->
+  <!-- Google Fonts: ONLY Roboto (400, 500, 700, 900) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
 
   <style>
     /* =====================================================================
-       1. VARIABLES E IDENTIDAD VISUAL (Papel + Naranja + Negro + Azul)
+       1. DESIGN TOKENS & RESET (PURE BLACK · ROBOTO · SHARP SQUARE SYSTEM)
        ===================================================================== */
     :root {
-      --bg-paper: #f2f1ed;
-      --bg-surface: #ffffff;
-      --ink: #111111;
-      --ink-soft: #4e4d49;
-      --ink-muted: #76746e;
-      --border: #d8d5cc;
+      --bg: #000000;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --tab-inactive: #9e9e9e;
+      --tab-hover: #f0f0f0;
+      --tab-bg: #242424;
+      --tab-border: #383838;
+      --footer: #525252;
+      --footer-hover: #b5b5b5;
 
       --orange: #ff7300;
-      --orange-dark: #d95f00;
+      --orange-lip: #a34600;
       --blue: #1668ff;
-      --blue-dark: #0e4ec4;
+      --blue-lip: #0a3f9e;
 
-      --shadow-hard: 3px 3px 0 #111111;
-      --shadow-hard-sm: 2px 2px 0 #111111;
-
-      --lightbox-bg: #0b0b0d;
-      --lightbox-panel: #141418;
-      --lightbox-border: #27272e;
-
-      --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-      --font-body: "Inter", system-ui, -apple-system, sans-serif;
-
-      --radius: 12px;
-      --radius-sm: 8px;
-      --gap: 8px;
+      --tile-size: clamp(230px, 34vh, 360px);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
       margin: 0;
-      font-family: var(--font-body);
-      color: var(--ink);
-      background-color: var(--bg-paper);
-      /* Textura sutil de papel / grano en CSS sin imágenes externas */
-      background-image:
-        radial-gradient(rgba(17, 17, 17, 0.035) 1px, transparent 0),
-        radial-gradient(rgba(17, 17, 17, 0.025) 1px, transparent 0);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.5;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Roboto', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
 
     body.lightbox-open {
@@ -74,417 +59,303 @@
       touch-action: none;
     }
 
+    button, a {
+      font-family: 'Roboto', sans-serif;
+    }
+
     img {
       display: block;
-      max-width: 100%;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    a {
-      color: inherit;
     }
 
     /* =====================================================================
-       2. HEADER STICKY COMPACTO
+       2. LAYOUT — TWO STACKED HORIZONTAL SECTIONS (NO HEADER, NO LOGO)
        ===================================================================== */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(242, 241, 237, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1.5px solid var(--border);
-    }
-
-    .header-inner {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-
-    .brand-title {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      line-height: 1;
-    }
-
-    .brand-tag {
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: var(--orange);
-      color: #ffffff;
-      padding: 3px 8px;
-      border: 1.5px solid var(--ink);
-      border-radius: 6px;
-      box-shadow: var(--shadow-hard-sm);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Pestañas de filtro */
-    .filter-tabs {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(17, 17, 17, 0.05);
-      padding: 4px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-    }
-
-    .filter-btn {
-      appearance: none;
-      border: 1.5px solid transparent;
-      background: transparent;
-      color: var(--ink-soft);
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.65);
-    }
-
-    .filter-btn .count {
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(17, 17, 17, 0.09);
-      color: inherit;
-      padding: 1px 6px;
-      border-radius: 999px;
-    }
-
-    .filter-btn.is-active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-      box-shadow: 2px 2px 0 var(--orange);
-    }
-
-    .filter-btn.is-active[data-filter="2d"] {
-      background: var(--orange);
-      border-color: var(--ink);
-      box-shadow: var(--shadow-hard-sm);
-    }
-
-    .filter-btn.is-active[data-filter="3d"] {
-      background: var(--blue);
-      border-color: var(--ink);
-      box-shadow: var(--shadow-hard-sm);
-    }
-
-    .filter-btn.is-active .count {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .terms-link {
-      font-family: var(--font-display);
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-decoration: none;
-      color: var(--ink);
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1.5px solid var(--ink);
-      background: #ffffff;
-      box-shadow: var(--shadow-hard-sm);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-      white-space: nowrap;
-    }
-
-    .terms-link:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: var(--shadow-hard);
-    }
-
-    /* =====================================================================
-       3. CONTENIDO PRINCIPAL Y SECCIONES ESTILO GOOGLE FOTOS
-       ===================================================================== */
-    .main-content {
-      flex: 1;
+    .portfolio {
       width: 100%;
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 18px 20px 56px;
-    }
-
-    .helper-hint {
-      margin: 0 0 22px;
-      font-size: 0.88rem;
-      color: var(--ink-soft);
+      min-height: 100vh;
       display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: clamp(20px, 3.2vh, 38px);
+      padding-bottom: 18px;
     }
 
-    .helper-hint svg {
-      flex-shrink: 0;
-      color: var(--blue);
+    .sections-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(28px, 4.2vh, 48px);
     }
 
     .gallery-section {
-      margin-bottom: 38px;
-      animation: fadeIn 0.26s ease both;
-    }
-
-    .gallery-section:last-child {
-      margin-bottom: 0;
-    }
-
-    .section-header {
+      width: 100%;
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 12px;
-      margin: 0 0 12px;
-      padding-bottom: 8px;
-      border-bottom: 1.5px solid var(--border);
     }
 
-    .section-title-group {
+    /* =====================================================================
+       3. SECTION TOOLBARS (TACTILE 3D BUTTON + SUB-FILTER TABS)
+       ===================================================================== */
+    .toolbar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: nowrap;
+      gap: 8px;
+      padding: 0 18px 4px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .section-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      border: 1.5px solid var(--ink);
-      flex-shrink: 0;
+    .toolbar::-webkit-scrollbar {
+      display: none;
     }
 
-    .section-dot.is-2d {
-      background: var(--orange);
+    /* Tactile 3D button for "2D" and "3D" */
+    .cat-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      min-width: 56px;
+      padding: 0 16px;
+      border: 1px solid #000000;
+      border-radius: 4px;
+      color: #ffffff;
+      font-family: 'Roboto', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
     }
 
-    .section-dot.is-3d {
-      background: var(--blue);
+    .cat-btn--2d {
+      background-color: var(--orange);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 3px 0 var(--orange-lip),
+        0 5px 10px rgba(0, 0, 0, 0.7);
     }
 
-    .section-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .cat-btn--3d {
+      background-color: var(--blue);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 3px 0 var(--blue-lip),
+        0 5px 10px rgba(0, 0, 0, 0.7);
     }
 
-    .section-subtitle {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      font-weight: 500;
+    .cat-btn:hover {
+      filter: brightness(1.07);
     }
 
-    /* Cuadrícula estilo Google Fotos (Justified Rows) */
-    .photo-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--gap);
+    .cat-btn:active {
+      transform: translateY(2px);
     }
 
-    /* Pseudoelemento al final para que la última fila no se estire de más */
-    .photo-grid::after {
-      content: "";
-      flex-grow: 999999999;
-      min-width: 180px;
+    .cat-btn--2d:active {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 1px 0 var(--orange-lip),
+        0 2px 5px rgba(0, 0, 0, 0.75);
     }
 
-    .photo-card {
-      position: relative;
-      display: block;
-      padding: 0;
-      border: 1.5px solid rgba(17, 17, 17, 0.12);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background: #e5e3dc;
-      /* Altura objetivo estilo Google Fotos */
-      height: 270px;
-      flex-grow: 1;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    .cat-btn--3d:active {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 1px 0 var(--blue-lip),
+        0 2px 5px rgba(0, 0, 0, 0.75);
     }
 
-    .photo-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--ink);
-      box-shadow: var(--shadow-hard);
-      z-index: 2;
-    }
-
-    .photo-card:focus-visible {
-      outline: 3px solid var(--blue);
+    .cat-btn:focus-visible {
+      outline: 2px solid #ffffff;
       outline-offset: 2px;
     }
 
-    .photo-card img {
+    /* Sub-filter tab group */
+    .tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      background-color: transparent;
+      color: var(--tab-inactive);
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--tab-hover);
+    }
+
+    .tab-btn.is-active {
+      background-color: var(--tab-bg);
+      border-color: var(--tab-border);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .toolbar--2d .tab-btn.is-active {
+      border-bottom: 2px solid var(--orange);
+    }
+
+    .toolbar--3d .tab-btn.is-active {
+      border-bottom: 2px solid var(--blue);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 1px;
+    }
+
+    /* =====================================================================
+       4. SEAMLESS EDGE-TO-EDGE SQUARE COLLAGE STRIPS (ZERO GAP, NO ARROWS)
+       ===================================================================== */
+    .strip {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
+    }
+
+    .strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .strip.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .tile {
+      flex: 0 0 var(--tile-size);
+      width: var(--tile-size);
+      height: var(--tile-size);
+      aspect-ratio: 1 / 1;
+      margin: 0;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      outline: none;
+      background-color: #111111;
+      overflow: hidden;
+      cursor: pointer;
+      display: block;
+    }
+
+    .tile:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: -2px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tile img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-
-    .photo-card:hover img {
-      transform: scale(1.03);
-    }
-
-    /* Badge discreto de categoría (2D / 3D) */
-    .card-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      font-family: var(--font-display);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1.5px solid var(--ink);
-      color: #ffffff;
-      box-shadow: 2px 2px 0 rgba(17, 17, 17, 0.85);
-      pointer-events: none;
-    }
-
-    .card-badge.is-2d {
-      background: var(--orange);
-    }
-
-    .card-badge.is-3d {
-      background: var(--blue);
-    }
-
-    /* Overlay inferior con título al pasar el cursor */
-    .card-overlay {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 34px 12px 10px;
-      background: linear-gradient(to top, rgba(17, 17, 17, 0.84) 0%, rgba(17, 17, 17, 0.42) 55%, transparent 100%);
-      color: #ffffff;
-      text-align: left;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      pointer-events: none;
-    }
-
-    .photo-card:hover .card-overlay,
-    .photo-card:focus-visible .card-overlay {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .card-title {
+      object-position: center top;
       display: block;
-      font-family: var(--font-display);
-      font-size: 0.94rem;
-      font-weight: 600;
-      line-height: 1.25;
+      border: none;
+      border-radius: 0;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: filter 0.16s ease, opacity 0.16s ease;
     }
 
-    .card-meta {
-      display: block;
-      font-size: 0.76rem;
-      color: rgba(255, 255, 255, 0.82);
-      margin-top: 2px;
+    .tile:hover img {
+      filter: brightness(1.09);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .empty-msg {
+      padding: 40px 18px;
+      color: var(--footer);
+      font-size: 13px;
+      font-weight: 400;
     }
 
     /* =====================================================================
-       4. FOOTER MINIMALISTA
+       5. SUBTLE MINIMAL FOOTER (BOTTOM-RIGHT, NO ARTIST NAME)
        ===================================================================== */
-    .site-footer {
-      border-top: 1.5px solid var(--border);
-      background: rgba(255, 255, 255, 0.45);
-      padding: 20px;
-      font-size: 0.84rem;
-      color: var(--ink-soft);
-    }
-
-    .footer-inner {
-      max-width: 1440px;
-      margin: 0 auto;
+    .footer {
+      width: 100%;
+      padding: 20px 18px 2px;
       display: flex;
+      justify-content: flex-end;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--footer);
     }
 
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
+    .footer a {
+      color: var(--footer);
       text-decoration: none;
-      font-weight: 500;
-      border-bottom: 1.5px solid transparent;
+      transition: color 0.14s ease;
     }
 
-    .footer-links a:hover {
-      border-bottom-color: var(--orange);
-      color: var(--ink);
+    .footer a:hover {
+      color: var(--footer-hover);
+    }
+
+    .footer-sep {
+      color: #363636;
+      user-select: none;
     }
 
     /* =====================================================================
-       5. VISOR LIGHTBOX ESTILO GOOGLE FOTOS (Zoom + Pan + Panel Info)
+       6. FRAMELESS MINIMALIST LIGHTBOX (BARE IMAGE + ZOOM + BOTTOM INFO)
        ===================================================================== */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: var(--lightbox-bg);
-      color: #f4f4f5;
+      z-index: 1000;
+      background-color: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex;
       flex-direction: column;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.2s ease, visibility 0.2s ease;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
     }
 
     .lightbox.is-open {
@@ -493,122 +364,78 @@
       pointer-events: auto;
     }
 
-    /* Barra superior del visor */
+    /* Top minimal translucent corner controls */
     .lb-topbar {
-      height: 58px;
+      position: relative;
+      z-index: 5;
       flex-shrink: 0;
-      padding: 0 12px;
+      width: 100%;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: rgba(11, 11, 13, 0.9);
-      border-bottom: 1px solid var(--lightbox-border);
-      z-index: 5;
-    }
-
-    .lb-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .lb-counter {
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #b4b4bd;
-      background: #1d1d22;
-      padding: 3px 8px;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-
-    .lb-top-title {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      pointer-events: none;
     }
 
     .lb-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .lb-zoom-group {
-      display: inline-flex;
-      align-items: center;
-      background: #1c1c22;
-      border: 1px solid var(--lightbox-border);
-      border-radius: 999px;
-      padding: 2px;
-      gap: 2px;
+      gap: 4px;
+      pointer-events: auto;
     }
 
     .lb-btn {
-      appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
-      color: #f4f4f5;
-      height: 36px;
-      min-width: 36px;
+      height: 30px;
+      min-width: 30px;
       padding: 0 8px;
-      border-radius: 999px;
+      border-radius: 3px;
+      border: 1px solid #2c2c2c;
+      background-color: #1a1a1a;
+      color: #d4d4d4;
+      font-family: 'Roboto', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      font-family: var(--font-display);
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     }
 
     .lb-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .lb-btn.is-active {
-      background: var(--blue);
+      background-color: #262626;
+      border-color: #4a4a4a;
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.25);
     }
 
-    .lb-zoom-pct {
+    .lb-btn--pct {
       min-width: 50px;
+      font-size: 12px;
       font-variant-numeric: tabular-nums;
-      font-size: 0.8rem;
     }
 
-    /* Cuerpo del visor: escenario de imagen + panel info */
-    .lb-body {
-      flex: 1;
-      display: flex;
-      min-height: 0;
-      position: relative;
-      overflow: hidden;
+    .lb-btn--close {
+      min-width: 32px;
+      font-size: 18px;
+      font-weight: 400;
     }
 
+    /* Center stage where the bare image floats with zero frame/card */
     .lb-stage {
-      flex: 1;
       position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      touch-action: none;
       cursor: zoom-in;
-      background:
-        radial-gradient(circle at center, rgba(255, 255, 255, 0.03) 0%, transparent 70%),
-        var(--lightbox-bg);
     }
 
     .lb-stage.is-zoomed {
@@ -620,1058 +447,833 @@
     }
 
     .lb-img {
-      max-width: 92%;
-      max-height: 92%;
+      max-width: 92vw;
+      max-height: 76vh;
       width: auto;
       height: auto;
       object-fit: contain;
-      border-radius: 4px;
+      display: block;
+      border: none;
+      border-radius: 0;
+      background: transparent;
       transform-origin: center center;
       will-change: transform;
       pointer-events: none;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      transition: transform 0.14s ease-out;
     }
 
-    /* Flechas anterior / siguiente */
-    .lb-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 4;
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(18, 18, 22, 0.78);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(6px);
-      transition: background 0.15s ease, transform 0.15s ease;
+    .lb-stage.is-dragging .lb-img {
+      transition: none;
     }
 
-    .lb-nav:hover {
-      background: var(--orange);
-      border-color: var(--ink);
-      color: #ffffff;
-    }
-
-    .lb-nav.prev { left: 14px; }
-    .lb-nav.next { right: 14px; }
-
-    /* Panel lateral derecho de información (tipo Google Fotos) */
+    /* Clean bottom info bar centered beneath the bare image (no box/card) */
     .lb-info {
-      width: 340px;
+      position: relative;
+      z-index: 5;
       flex-shrink: 0;
-      background: var(--lightbox-panel);
-      border-left: 1px solid var(--lightbox-border);
-      padding: 20px;
-      overflow-y: auto;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 20px 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .lb-meta {
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      transition: transform 0.24s ease, width 0.24s ease, padding 0.24s ease, opacity 0.2s ease;
+      gap: 4px;
     }
 
-    .lightbox:not(.info-open) .lb-info {
+    .lb-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .lb-desc {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 62ch;
+    }
+
+    .lb-hint {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 400;
+      color: #666666;
+    }
+
+    .lb-hint .hint-touch {
       display: none;
     }
 
-    .lb-info-badges {
+    /* Badge combo on bottom-right: tactile 3D 2D/3D + dark flat subcategory */
+    .lb-badges {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .lb-pill {
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 6px;
-      color: #ffffff;
-    }
-
-    .lb-pill.is-2d { background: var(--orange); }
-    .lb-pill.is-3d { background: var(--blue); }
-    .lb-pill.sub {
-      background: #23232a;
-      color: #d4d4dc;
-      border: 1px solid #353540;
-    }
-
-    .lb-info-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      color: #ffffff;
-    }
-
-    .lb-info-desc {
-      margin: 0;
-      font-size: 0.93rem;
-      line-height: 1.62;
-      color: #d1d1d9;
-      white-space: pre-line;
-    }
-
-    .lb-details-list {
-      border-top: 1px solid var(--lightbox-border);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .lb-detail-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.86rem;
-      color: #c6c6d0;
-    }
-
-    .lb-detail-row svg {
-      flex-shrink: 0;
-      margin-top: 2px;
-      color: #8c8c99;
-    }
-
-    .lb-detail-label {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #82828f;
-      margin-bottom: 1px;
-    }
-
-    .lb-tags {
-      display: flex;
-      flex-wrap: wrap;
       gap: 6px;
-      margin-top: 2px;
+      padding-bottom: 2px;
     }
 
-    .lb-tag {
-      font-size: 0.75rem;
-      background: #202028;
-      color: #d6d6de;
-      border: 1px solid #30303b;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .lb-cta {
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid var(--lightbox-border);
-    }
-
-    .lb-cta a {
+    .lb-cat-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      gap: 6px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-family: var(--font-display);
-      font-size: 0.88rem;
+      padding: 5px 10px;
+      border: 1px solid #000000;
+      border-radius: 3px;
+      color: #ffffff;
+      font-family: 'Roboto', sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .lb-cat-badge--2d {
+      background-color: var(--orange);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 2px 0 var(--orange-lip);
+    }
+
+    .lb-cat-badge--3d {
+      background-color: var(--blue);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 2px 0 var(--blue-lip);
+    }
+
+    .lb-sub-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 10px;
+      border-radius: 3px;
+      background-color: #1c1c1c;
+      border: 1px solid #383838;
+      color: #d4d4d4;
+      font-family: 'Roboto', sans-serif;
+      font-size: 11px;
       font-weight: 700;
-      background: var(--orange);
-      color: #111111;
-      border: 1.5px solid #111111;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .lb-cta a:hover {
-      background: #ff8524;
-      transform: translateY(-1px);
-    }
-
-    /* Sugerencia flotante discreta de zoom dentro del stage */
-    .lb-hint {
-      position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.72);
-      background: rgba(18, 18, 22, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 5px 12px;
-      border-radius: 999px;
-      pointer-events: none;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      text-transform: uppercase;
       white-space: nowrap;
-      backdrop-filter: blur(4px);
     }
 
     /* =====================================================================
-       6. RESPONSIVE (Tablet y Móvil)
+       7. MOBILE & TOUCH ADAPTATION (<= 640px)
        ===================================================================== */
-    @media (max-width: 900px) {
-      .photo-card {
-        height: 220px;
-      }
-
-      /* Panel info se convierte en cajón inferior superpuesto en móvil/tablet */
-      .lb-info {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        width: 100%;
-        max-height: 62vh;
-        border-left: none;
-        border-top: 1px solid #353540;
-        border-radius: 16px 16px 0 0;
-        box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.65);
-        z-index: 6;
-      }
-
-      .lb-hint {
+    @media (hover: none) and (pointer: coarse) {
+      .lb-hint .hint-desktop {
         display: none;
+      }
+      .lb-hint .hint-touch {
+        display: inline;
       }
     }
 
-    @media (max-width: 600px) {
-      .header-inner {
-        padding: 10px 12px;
+    @media (max-width: 640px) {
+      :root {
+        --tile-size: 78vw;
+      }
+
+      .portfolio {
+        padding-top: 18px;
+      }
+
+      .sections-stack {
+        gap: 28px;
+      }
+
+      .toolbar {
+        padding: 0 12px 4px;
+        gap: 6px;
+      }
+
+      .cat-btn {
+        height: 34px;
+        min-width: 50px;
+        padding: 0 13px;
+        font-size: 14px;
+      }
+
+      .tab-btn {
+        height: 32px;
+        padding: 0 12px;
+        font-size: 13px;
+      }
+
+      .strip {
+        scroll-snap-type: x proximity;
+      }
+
+      .tile {
+        scroll-snap-align: start;
+      }
+
+      .lb-img {
+        max-width: 96vw;
+        max-height: 68vh;
+      }
+
+      .lb-info {
+        flex-direction: column;
+        align-items: flex-start;
         gap: 10px;
+        padding: 10px 14px 16px;
       }
 
-      .brand-title {
-        font-size: 1.25rem;
+      .lb-title {
+        font-size: 16px;
       }
 
-      .header-right {
-        width: 100%;
-        justify-content: space-between;
+      .lb-desc {
+        font-size: 13px;
       }
 
-      .filter-tabs {
-        flex: 1;
-        justify-content: space-between;
+      .lb-badges {
+        align-self: flex-end;
       }
 
-      .filter-btn {
-        flex: 1;
-        justify-content: center;
-        padding: 6px 8px;
-        font-size: 0.82rem;
-      }
-
-      .terms-link {
-        padding: 6px 10px;
-        font-size: 0.78rem;
-      }
-
-      .main-content {
-        padding: 14px 10px 44px;
-      }
-
-      /* En celular: cuadrícula limpia de 2 columnas con gap pequeño */
-      .photo-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 5px;
-      }
-
-      .photo-grid::after {
-        display: none;
-      }
-
-      .photo-card {
-        height: auto;
-        aspect-ratio: 1 / 1;
-      }
-
-      .card-overlay {
-        opacity: 1;
-        transform: none;
-        padding: 24px 8px 7px;
-      }
-
-      .card-title {
-        font-size: 0.8rem;
-      }
-
-      .card-meta {
-        font-size: 0.68rem;
-      }
-
-      .lb-top-title {
-        display: none;
-      }
-
-      .lb-fit-label {
-        display: none;
-      }
-
-      .lb-nav {
-        width: 38px;
-        height: 38px;
+      .footer {
+        padding: 18px 14px 6px;
       }
     }
   </style>
 </head>
 <body>
-  <!-- =====================================================================
-       HEADER STICKY
-       ===================================================================== -->
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#" aria-label="Inicio portafolio SunTina">
-        <span class="brand-title">SunTina</span>
-        <span class="brand-tag">2D &amp; 3D</span>
-      </a>
+  <main class="portfolio">
+    <div class="sections-stack">
+      <!-- Section 1: 2D Toolbar + Seamless Square Strip -->
+      <section class="gallery-section" aria-label="Galería 2D">
+        <div class="toolbar toolbar--2d">
+          <button
+            type="button"
+            class="cat-btn cat-btn--2d"
+            id="btn-reset-2d"
+            aria-label="Mostrar todos los trabajos 2D"
+          >2D</button>
+          <div class="tabs" role="tablist" aria-label="Filtros 2D" id="tabs-2d">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="2d" data-sub="Todos">Todos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2d" data-sub="Full">Full</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2d" data-sub="WIP">WIP</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2d" data-sub="OCs">OCs</button>
+          </div>
+        </div>
+        <div class="strip" id="strip-2d" aria-label="Obras 2D"></div>
+      </section>
 
-      <div class="header-right">
-        <nav class="filter-tabs" role="tablist" aria-label="Filtrar obras">
-          <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
-            Todo <span class="count" id="count-all">0</span>
-          </button>
-          <button class="filter-btn" data-filter="2d" role="tab" aria-selected="false">
-            2D <span class="count" id="count-2d">0</span>
-          </button>
-          <button class="filter-btn" data-filter="3d" role="tab" aria-selected="false">
-            3D <span class="count" id="count-3d">0</span>
-          </button>
-        </nav>
-
-        <a
-          class="terms-link"
-          href="https://docs.google.com/document/d/14oiIjrcVY6yuauM1U886-QpMQmeDpMKQhS_miDobPz4/edit?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Términos y precios ↗
-        </a>
-      </div>
+      <!-- Section 2: 3D Toolbar + Seamless Square Strip -->
+      <section class="gallery-section" aria-label="Galería 3D">
+        <div class="toolbar toolbar--3d">
+          <button
+            type="button"
+            class="cat-btn cat-btn--3d"
+            id="btn-reset-3d"
+            aria-label="Mostrar todos los trabajos 3D"
+          >3D</button>
+          <div class="tabs" role="tablist" aria-label="Filtros 3D" id="tabs-3d">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="3d" data-sub="Todos">Todos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3d" data-sub="FNaF">FNaF</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3d" data-sub="Fur">Fur</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3d" data-sub="Props">Props</button>
+          </div>
+        </div>
+        <div class="strip" id="strip-3d" aria-label="Obras 3D"></div>
+      </section>
     </div>
-  </header>
 
-  <!-- =====================================================================
-       CONTENIDO PRINCIPAL (Galería estilo Google Fotos)
-       ===================================================================== -->
-  <main class="main-content" id="gallery-root">
-    <p class="helper-hint">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"></circle>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        <line x1="11" y1="8" x2="11" y2="14"></line>
-        <line x1="8" y1="11" x2="14" y2="11"></line>
-      </svg>
-      <span>Tocá cualquier obra para verla en grande, hacer zoom y leer la descripción.</span>
-    </p>
-
-    <div id="sections-container"></div>
+    <!-- Subtle minimal bottom-right footer links (no artist name) -->
+    <footer class="footer">
+      <a href="https://x.com/SuntinaArtista" target="_blank" rel="noopener noreferrer">X</a>
+      <span class="footer-sep">·</span>
+      <a href="https://discord.com" target="_blank" rel="noopener noreferrer">Discord</a>
+      <span class="footer-sep">·</span>
+      <a
+        href="https://docs.google.com/document/d/14oiIjrcVY6yuauM1U886-QpMQmeDpMKQhS_miDobPz4/edit?usp=sharing"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Términos</a>
+    </footer>
   </main>
 
-  <!-- =====================================================================
-       FOOTER MINIMALISTA
-       ===================================================================== -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span><strong>SunTina</strong> · X: @SuntinaArtista · Discord: suntina#8025</span>
-      <div class="footer-links">
-        <a
-          href="https://docs.google.com/document/d/14oiIjrcVY6yuauM1U886-QpMQmeDpMKQhS_miDobPz4/edit?usp=sharing"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Términos y Condiciones / Precios Regionales
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- =====================================================================
-       VISOR LIGHTBOX A PANTALLA COMPLETA
-       ===================================================================== -->
+  <!-- Frameless Minimalist Lightbox (Bare Image + Interactive Zoom + Bottom Info) -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de obra">
     <div class="lb-topbar">
-      <div class="lb-title-wrap">
-        <span class="lb-counter" id="lb-counter">1 / 1</span>
-        <span class="lb-top-title" id="lb-top-title"></span>
-      </div>
-
       <div class="lb-controls">
-        <div class="lb-zoom-group" aria-label="Controles de zoom">
-          <button class="lb-btn" id="btn-zoom-out" title="Alejar (−)" aria-label="Alejar">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-          <button class="lb-btn lb-zoom-pct" id="btn-zoom-reset" title="Restablecer a 100% (0)" aria-label="Restablecer zoom">100%</button>
-          <button class="lb-btn" id="btn-zoom-in" title="Acercar (+)" aria-label="Acercar">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-          <button class="lb-btn" id="btn-zoom-fit" title="Ajustar a pantalla" aria-label="Ajustar a pantalla">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-            <span class="lb-fit-label">Ajustar</span>
-          </button>
-        </div>
-
-        <button class="lb-btn" id="btn-toggle-info" title="Información de la obra (i)" aria-label="Mostrar u ocultar información" aria-expanded="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        </button>
-
-        <button class="lb-btn" id="btn-close" title="Cerrar (Esc)" aria-label="Cerrar visor">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
+        <button type="button" class="lb-btn" id="lb-zoom-out" aria-label="Alejar">−</button>
+        <button type="button" class="lb-btn lb-btn--pct" id="lb-zoom-reset" aria-label="Restablecer zoom">100%</button>
+        <button type="button" class="lb-btn" id="lb-zoom-in" aria-label="Acercar">+</button>
+      </div>
+      <div class="lb-controls">
+        <button type="button" class="lb-btn lb-btn--close" id="lb-close" aria-label="Cerrar">×</button>
       </div>
     </div>
 
-    <div class="lb-body">
-      <div class="lb-stage" id="lb-stage">
-        <button class="lb-nav prev" id="btn-prev" title="Obra anterior (←)" aria-label="Obra anterior">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
+    <div class="lb-stage" id="lb-stage">
+      <img class="lb-img" id="lb-img" src="" alt="" draggable="false" />
+    </div>
 
-        <img class="lb-img" id="lb-img" src="" alt="" draggable="false" />
-
-        <button class="lb-nav next" id="btn-next" title="Obra siguiente (→)" aria-label="Obra siguiente">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-
-        <div class="lb-hint">Doble clic o rueda para hacer zoom · Arrastrá para moverte</div>
+    <div class="lb-info">
+      <div class="lb-meta">
+        <h2 class="lb-title" id="lb-title"></h2>
+        <p class="lb-desc" id="lb-desc"></p>
+        <p class="lb-hint">
+          <span class="hint-desktop">Rueda o doble clic para zoom</span>
+          <span class="hint-touch">Pellizcar o doble toque para zoom</span>
+        </p>
       </div>
-
-      <aside class="lb-info" id="lb-info" aria-label="Detalles de la obra">
-        <div class="lb-info-badges">
-          <span class="lb-pill" id="lb-pill-cat">2D</span>
-          <span class="lb-pill sub" id="lb-pill-sub">Subcategoría</span>
-        </div>
-
-        <h2 class="lb-info-title" id="lb-info-title"></h2>
-        <p class="lb-info-desc" id="lb-info-desc"></p>
-
-        <div class="lb-details-list">
-          <div class="lb-detail-row">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <div>
-              <span class="lb-detail-label">Fecha</span>
-              <span id="lb-detail-date"></span>
-            </div>
-          </div>
-
-          <div class="lb-detail-row">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            <div>
-              <span class="lb-detail-label">Programa</span>
-              <span id="lb-detail-software"></span>
-            </div>
-          </div>
-
-          <div class="lb-detail-row">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-            <div>
-              <span class="lb-detail-label">Etiquetas</span>
-              <div class="lb-tags" id="lb-detail-tags"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lb-cta">
-          <a
-            href="https://docs.google.com/document/d/14oiIjrcVY6yuauM1U886-QpMQmeDpMKQhS_miDobPz4/edit?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            ¿Te interesa una comisión similar? Ver precios →
-          </a>
-        </div>
-      </aside>
+      <div class="lb-badges">
+        <span class="lb-cat-badge lb-cat-badge--2d" id="lb-cat-badge">2D</span>
+        <span class="lb-sub-badge" id="lb-sub-badge"></span>
+      </div>
     </div>
   </div>
 
-  <!-- =====================================================================
-       JAVASCRIPT: DATOS EDITABLES + GALERÍA + VISOR CON ZOOM
-       ===================================================================== -->
   <script>
     /**
-     * Genera un SVG inline limpio tipo ficha técnica como placeholder temporal.
-     * Se usa solo mientras no reemplaces `src` por tus imágenes reales en `img/...`.
+     * Neutral monochrome SVG data-URI placeholder generator.
+     * Creates clean, borderless square swatches with subtle geometric silhouettes
+     * so adjacent tiles sit flush at gap: 0px without visual noise.
      */
-    function placeholderSVG({ tipo, titulo, archivo, ancho, alto }) {
-      const es3D = tipo === "3d";
-      const bg = es3D ? "#26282e" : "#eae7df";
-      const grid = es3D ? "rgba(255,255,255,0.06)" : "rgba(17,17,17,0.07)";
-      const accent = es3D ? "#1668ff" : "#ff7300";
-      const ink = es3D ? "#f2f3f5" : "#111111";
-      const muted = es3D ? "#9ea3b0" : "#5e5c56";
-      const label = es3D ? "TU MODELO 3D" : "TU IMAGEN 2D";
+    function crearPlaceholder(label, bg, fg, shapeType) {
+      const silhouettes = {
+        circle: `<circle cx="300" cy="272" r="92" fill="${fg}" fill-opacity="0.22"/><rect x="195" y="382" width="210" height="140" rx="90" fill="${fg}" fill-opacity="0.16"/>`,
+        diamond: `<polygon points="300,155 430,285 300,415 170,285" fill="${fg}" fill-opacity="0.18"/><circle cx="300" cy="285" r="46" fill="${fg}" fill-opacity="0.14"/>`,
+        blocks: `<rect x="175" y="170" width="120" height="120" fill="${fg}" fill-opacity="0.2"/><rect x="315" y="210" width="110" height="170" fill="${fg}" fill-opacity="0.15"/><rect x="195" y="310" width="100" height="90" fill="${fg}" fill-opacity="0.12"/>`,
+        arch: `<path d="M180,430 L180,260 A120,120 0 0,1 420,260 L420,430 Z" fill="${fg}" fill-opacity="0.16"/><circle cx="300" cy="235" r="52" fill="${fg}" fill-opacity="0.22"/>`,
+        cube: `<polygon points="300,165 425,235 300,305 175,235" fill="${fg}" fill-opacity="0.24"/><polygon points="175,235 300,305 300,445 175,375" fill="${fg}" fill-opacity="0.15"/><polygon points="425,235 300,305 300,445 425,375" fill="${fg}" fill-opacity="0.1"/>`,
+        rings: `<circle cx="300" cy="280" r="118" fill="${fg}" fill-opacity="0.1"/><circle cx="300" cy="280" r="68" fill="${fg}" fill-opacity="0.18"/>`,
+        hex: `<polygon points="300,160 412,225 412,355 300,420 188,355 188,225" fill="${fg}" fill-opacity="0.17"/>`
+      };
 
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="${alto}" viewBox="0 0 ${ancho} ${alto}">
-          <defs>
-            <pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse">
-              <path d="M 48 0 L 0 0 0 48" fill="none" stroke="${grid}" stroke-width="1.5"/>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="${bg}"/>
-          <rect width="100%" height="100%" fill="url(#g)"/>
-          <rect x="24" y="24" width="${ancho - 48}" height="${alto - 48}" rx="18" fill="none" stroke="${accent}" stroke-width="4" stroke-dasharray="14 10" opacity="0.85"/>
-          <g transform="translate(${ancho / 2}, ${alto / 2})">
-            <rect x="-135" y="-66" width="270" height="42" rx="8" fill="${accent}" stroke="#111111" stroke-width="3"/>
-            <text x="0" y="-38" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" fill="#ffffff" letter-spacing="1.5">${label}</text>
-            <text x="0" y="18" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="30" font-weight="700" fill="${ink}">${titulo}</text>
-            <text x="0" y="56" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" fill="${muted}">${ancho} × ${alto} px · ${archivo}</text>
-          </g>
-        </svg>
-      `.trim();
+      const shape = silhouettes[shapeType] || silhouettes.circle;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+        <rect width="600" height="600" fill="${bg}"/>
+        ${shape}
+        <text x="300" y="535" text-anchor="middle" font-family="Roboto, sans-serif" font-size="18" font-weight="500" fill="${fg}" fill-opacity="0.72" letter-spacing="1.2">${label}</text>
+      </svg>`;
 
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
     /* =====================================================================
-       OBRAS — Editá este único arreglo para subir tus dibujos y modelos 3D.
-       ---------------------------------------------------------------------
-       Ejemplo cuando agregues una imagen real en tu repo de GitHub Pages:
-       src: "img/2d/sebas-bust.png",
-       ancho: 1080,
-       alto: 1080,
+       OBRAS — EDITÁ ESTE ARREGLO PARA CARGAR TUS IMÁGENES REALES
+       Solo reemplazá el valor de `src` por la ruta de tu archivo en tu repo
+       de GitHub Pages, por ejemplo:
+         src: "img/2d/obra-1.jpg"
+         src: "img/3d/modelo-1.png"
        ===================================================================== */
     const OBRAS = [
-      // --------------------- ARTE 2D ---------------------
+      // ----------------------------- 2D (7) -----------------------------
       {
-        id: "2d-sebas-icon",
-        tipo: "2d",
-        subcategoria: "Icon / PFP",
-        titulo: "Sebas — Icon",
-        descripcion: "Retrato de Sebas con iluminación cálida y fondo naranja sólido pensado para foto de perfil y flyers de comisiones.",
-        fecha: "2026",
-        programa: "ibisPaint X",
-        etiquetas: ["OC", "Icon", "Bust Shot", "Fur"],
-        ancho: 1080,
-        alto: 1080,
-        src: placeholderSVG({ tipo: "2d", titulo: "Sebas — Icon", archivo: "img/2d/sebas-icon.png", ancho: 1080, alto: 1080 })
+        id: "2d-01",
+        categoria: "2d",
+        sub: "Full",
+        titulo: "Full Body — Render 01",
+        descripcion: "Ilustración completa con sombreado detallado y alto contraste.",
+        src: crearPlaceholder("2D · Full 01", "#ecebe6", "#4f4f4b", "arch")
       },
       {
-        id: "2d-sebas-full",
-        tipo: "2d",
-        subcategoria: "Full Body",
-        titulo: "Sebas — Full Body Promo",
-        descripcion: "Cuerpo completo a render completo de Sebas para mostrar el alcance real de las comisiones 2D (Bust Shot, Half Body y Full Body).",
-        fecha: "2026",
-        programa: "ibisPaint X",
-        etiquetas: ["OC", "Full Body", "Render", "Promo"],
-        ancho: 900,
-        alto: 1350,
-        src: placeholderSVG({ tipo: "2d", titulo: "Sebas — Full Body", archivo: "img/2d/sebas-full.png", ancho: 900, alto: 1350 })
+        id: "2d-02",
+        categoria: "2d",
+        sub: "OCs",
+        titulo: "Diseño de OC — Hoja",
+        descripcion: "Exploración de personaje original con vista principal y expresiones.",
+        src: crearPlaceholder("2D · OCs 01", "#c9c9c6", "#3d3d3a", "circle")
       },
       {
-        id: "2d-oc-gato-wip",
-        tipo: "2d",
-        subcategoria: "Boceto WIP",
-        titulo: "OC Gato — Boceto WIP",
-        descripcion: "Exploración expresiva de un OC ajeno desde la referencia. Lineart suelto enfocándose en la personalidad y la mirada.",
-        fecha: "2026",
-        programa: "ibisPaint X",
-        etiquetas: ["WIP", "Boceto", "OC", "Expresión"],
-        ancho: 1400,
-        alto: 900,
-        src: placeholderSVG({ tipo: "2d", titulo: "OC Gato — WIP", archivo: "img/2d/oc-gato-wip.png", ancho: 1400, alto: 900 })
+        id: "2d-03",
+        categoria: "2d",
+        sub: "WIP",
+        titulo: "Boceto WIP — Expresión",
+        descripcion: "Línea suelta en proceso priorizando personalidad y lectura facial.",
+        src: crearPlaceholder("2D · WIP 01", "#5a5e63", "#e2e4e6", "blocks")
       },
       {
-        id: "2d-bust-render",
-        tipo: "2d",
-        subcategoria: "Bust Shot",
-        titulo: "Bust Shot — Render",
-        descripcion: "Ejemplo de busto con sombreado completo, alto contraste y pinceladas marcadas para pelaje.",
-        fecha: "2026",
-        programa: "ibisPaint X",
-        etiquetas: ["Bust Shot", "Render", "Fur"],
-        ancho: 1000,
-        alto: 1250,
-        src: placeholderSVG({ tipo: "2d", titulo: "Bust Shot — Render", archivo: "img/2d/bust-render.png", ancho: 1000, alto: 1250 })
+        id: "2d-04",
+        categoria: "2d",
+        sub: "Full",
+        titulo: "Bust Shot — Render 02",
+        descripcion: "Retrato de busto a color completo con iluminación focal.",
+        src: crearPlaceholder("2D · Full 02", "#2e2f31", "#c8cacd", "diamond")
+      },
+      {
+        id: "2d-05",
+        categoria: "2d",
+        sub: "OCs",
+        titulo: "Stickers OC",
+        descripcion: "Personaje recortado en estilo limpio y color plano.",
+        src: crearPlaceholder("2D · OCs 02", "#d6d4ce", "#474642", "rings")
+      },
+      {
+        id: "2d-06",
+        categoria: "2d",
+        sub: "WIP",
+        titulo: "Estudio de Pose WIP",
+        descripcion: "Construcción rápida de silueta y gestualidad antes de entintar.",
+        src: crearPlaceholder("2D · WIP 02", "#47494c", "#d9dbde", "hex")
+      },
+      {
+        id: "2d-07",
+        categoria: "2d",
+        sub: "Full",
+        titulo: "Half Body — Render 03",
+        descripcion: "Medio cuerpo con acabados limpios y atmósfera contrastada.",
+        src: crearPlaceholder("2D · Full 03", "#e2e2e0", "#454543", "circle")
       },
 
-      // --------------------- MODELADO 3D ---------------------
+      // ----------------------------- 3D (7) -----------------------------
       {
-        id: "3d-head-fur-wip",
-        tipo: "3d",
-        subcategoria: "Head / Bust 3D",
-        titulo: "Head / Bust Fur — Doble WIP C4D",
-        descripcion: "Modelado orgánico de cabeza furry en Cinema 4D con vista ortográfica de referencia. Enfocado en silueta limpia y volumen estilizado del pelaje.",
-        fecha: "2026",
-        programa: "Cinema 4D R20",
-        etiquetas: ["Fur", "WIP", "Clay Render", "Head 3D"],
-        ancho: 1440,
-        alto: 900,
-        src: placeholderSVG({ tipo: "3d", titulo: "Head Fur — WIP C4D", archivo: "img/3d/head-fur-wip.png", ancho: 1440, alto: 900 })
+        id: "3d-01",
+        categoria: "3d",
+        sub: "FNaF",
+        titulo: "Animatrónico — Clásico",
+        descripcion: "Modelo con jerarquía y pivotes ordenados listos para posar en C4D o .FBX.",
+        src: crearPlaceholder("3D · FNaF 01", "#2c2e30", "#c9ccd0", "cube")
       },
       {
-        id: "3d-prop-simple",
-        tipo: "3d",
-        subcategoria: "Prop Simple",
-        titulo: "Prop — Micrófono / Taza",
-        descripcion: "Ejemplo de prop simple optimizado con topología prolija y materiales base, listo para exportar en .FBX / .OBJ o portear a Blender.",
-        fecha: "2026",
-        programa: "Cinema 4D R20",
-        etiquetas: ["Prop", "Low/Mid Poly", "FBX/OBJ"],
-        ancho: 1080,
-        alto: 1080,
-        src: placeholderSVG({ tipo: "3d", titulo: "Prop Simple", archivo: "img/3d/prop-simple.png", ancho: 1080, alto: 1080 })
+        id: "3d-02",
+        categoria: "3d",
+        sub: "Fur",
+        titulo: "Head / Bust Orgánico",
+        descripcion: "Modelado estilizado en Cinema 4D con silueta de pelaje por bloques.",
+        src: crearPlaceholder("3D · Fur 01", "#d4d5d2", "#40413e", "arch")
       },
       {
-        id: "3d-fnaf-full",
-        tipo: "3d",
-        subcategoria: "Full Body FNaF",
-        titulo: "Full Body FNaF — Clay + Render",
-        descripcion: "Modelo estilo FNaF con jerarquía y pivotes ordenados en cada pieza para posar directamente. Opcional: rig con controladores nativo en .C4D.",
-        fecha: "2026",
-        programa: "Cinema 4D R20",
-        etiquetas: ["FNaF", "Full Body", "Clay Render", "Jerarquía"],
-        ancho: 900,
-        alto: 1320,
-        src: placeholderSVG({ tipo: "3d", titulo: "Full Body FNaF", archivo: "img/3d/fnaf-full.png", ancho: 900, alto: 1320 })
+        id: "3d-03",
+        categoria: "3d",
+        sub: "Props",
+        titulo: "Prop Simple — Escena",
+        descripcion: "Accesorio optimizado con materiales base, listo para .FBX y .OBJ.",
+        src: crearPlaceholder("3D · Props 01", "#52555a", "#e1e3e6", "blocks")
       },
       {
-        id: "3d-prop-set",
-        tipo: "3d",
-        subcategoria: "Prop Complejo / Set",
-        titulo: "Prop Complejo / Set",
-        descripcion: "Conjunto de accesorios o piezas mecánicas pensadas para escenas y renders estilizados.",
-        fecha: "2026",
-        programa: "Cinema 4D R20",
-        etiquetas: ["Prop", "Set", "Escena", "C4D"],
-        ancho: 1360,
-        alto: 860,
-        src: placeholderSVG({ tipo: "3d", titulo: "Prop Complejo / Set", archivo: "img/3d/prop-set.png", ancho: 1360, alto: 860 })
+        id: "3d-04",
+        categoria: "3d",
+        sub: "FNaF",
+        titulo: "Endoesqueleto — Detalle",
+        descripcion: "Piezas mecánicas internas modeladas con ejes separados por articulación.",
+        src: crearPlaceholder("3D · FNaF 02", "#e7e6e1", "#484844", "hex")
+      },
+      {
+        id: "3d-05",
+        categoria: "3d",
+        sub: "Fur",
+        titulo: "Full Body Fur — Clay",
+        descripcion: "Vista en gris sin textura mostrando limpieza del volumen y proporciones.",
+        src: crearPlaceholder("3D · Fur 02", "#3a3c3f", "#d2d4d8", "circle")
+      },
+      {
+        id: "3d-06",
+        categoria: "3d",
+        sub: "Props",
+        titulo: "Set de Props",
+        descripcion: "Conjunto de objetos estilizados para ambientación y renders.",
+        src: crearPlaceholder("3D · Props 02", "#c8cac7", "#3b3d3a", "diamond")
+      },
+      {
+        id: "3d-07",
+        categoria: "3d",
+        sub: "FNaF",
+        titulo: "Bust FNaF — Render",
+        descripcion: "Presentación con iluminación base sobre modelo nativo en Cinema 4D.",
+        src: crearPlaceholder("3D · FNaF 03", "#494c50", "#dcdee0", "rings")
       }
     ];
 
     /* =====================================================================
-       ESTADO DE LA APP
+       STATE & DOM REFERENCES
        ===================================================================== */
-    let currentFilter = "all"; // "all" | "2d" | "3d"
-    let visibleList = [];      // Lista plana según el filtro actual
-    let currentIndex = 0;
+    const activeFilters = {
+      "2d": "Todos",
+      "3d": "Todos"
+    };
 
-    // Estado del zoom/pan del visor
-    let scale = 1;
+    const stripEls = {
+      "2d": document.getElementById("strip-2d"),
+      "3d": document.getElementById("strip-3d")
+    };
+
+    // Lightbox state
+    let lbItems = [];
+    let lbIndex = 0;
+    let zoom = 1;
     let panX = 0;
     let panY = 0;
-    const MIN_SCALE = 1;
-    const MAX_SCALE = 4;
+    const MIN_ZOOM = 1;
+    const MAX_ZOOM = 5;
 
-    // Punteros activos para drag / pinch-to-zoom
-    const activePointers = new Map();
+    const pointers = new Map();
     let dragStartX = 0;
     let dragStartY = 0;
-    let panStartX = 0;
-    let panStartY = 0;
-    let lastPinchDist = 0;
+    let startPanX = 0;
+    let startPanY = 0;
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
     let lastTapTime = 0;
-
-    /* =====================================================================
-       REFERENCIAS DOM
-       ===================================================================== */
-    const sectionsContainer = document.getElementById("sections-container");
-    const filterButtons = document.querySelectorAll(".filter-btn");
+    let stageMoved = false;
 
     const lightbox = document.getElementById("lightbox");
     const lbStage = document.getElementById("lb-stage");
     const lbImg = document.getElementById("lb-img");
-    const lbCounter = document.getElementById("lb-counter");
-    const lbTopTitle = document.getElementById("lb-top-title");
-    const btnZoomOut = document.getElementById("btn-zoom-out");
-    const btnZoomIn = document.getElementById("btn-zoom-in");
-    const btnZoomReset = document.getElementById("btn-zoom-reset");
-    const btnZoomFit = document.getElementById("btn-zoom-fit");
-    const btnToggleInfo = document.getElementById("btn-toggle-info");
-    const btnClose = document.getElementById("btn-close");
-    const btnPrev = document.getElementById("btn-prev");
-    const btnNext = document.getElementById("btn-next");
-
-    const lbPillCat = document.getElementById("lb-pill-cat");
-    const lbPillSub = document.getElementById("lb-pill-sub");
-    const lbInfoTitle = document.getElementById("lb-info-title");
-    const lbInfoDesc = document.getElementById("lb-info-desc");
-    const lbDetailDate = document.getElementById("lb-detail-date");
-    const lbDetailSoftware = document.getElementById("lb-detail-software");
-    const lbDetailTags = document.getElementById("lb-detail-tags");
+    const lbTitle = document.getElementById("lb-title");
+    const lbDesc = document.getElementById("lb-desc");
+    const lbCatBadge = document.getElementById("lb-cat-badge");
+    const lbSubBadge = document.getElementById("lb-sub-badge");
+    const lbZoomOut = document.getElementById("lb-zoom-out");
+    const lbZoomReset = document.getElementById("lb-zoom-reset");
+    const lbZoomIn = document.getElementById("lb-zoom-in");
+    const lbClose = document.getElementById("lb-close");
 
     /* =====================================================================
-       CONTADORES Y RENDER DE LA GALERÍA
+       RENDER STRIPS & FILTER TABS
        ===================================================================== */
-    function updateCounts() {
-      const c2d = OBRAS.filter((o) => o.tipo === "2d").length;
-      const c3d = OBRAS.filter((o) => o.tipo === "3d").length;
-      document.getElementById("count-all").textContent = OBRAS.length;
-      document.getElementById("count-2d").textContent = c2d;
-      document.getElementById("count-3d").textContent = c3d;
+    function getFilteredItems(cat) {
+      const sub = activeFilters[cat];
+      return OBRAS.filter((item) => item.categoria === cat && (sub === "Todos" || item.sub === sub));
     }
 
-    function createPhotoCard(obra, indexInVisible) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "photo-card";
-      btn.setAttribute("aria-label", `Abrir ${obra.titulo} (${obra.tipo.toUpperCase()})`);
+    function renderStrip(cat) {
+      const strip = stripEls[cat];
+      const items = getFilteredItems(cat);
+      strip.innerHTML = "";
+      strip.scrollLeft = 0;
 
-      // Proporción real para filas justificadas estilo Google Fotos
-      const ratio = obra.ancho && obra.alto ? obra.ancho / obra.alto : 1;
-      const isMobile = window.innerWidth <= 600;
-      if (!isMobile) {
-        btn.style.flexGrow = ratio.toFixed(3);
-        btn.style.flexBasis = `${Math.round(ratio * 250)}px`;
+      if (!items.length) {
+        const msg = document.createElement("p");
+        msg.className = "empty-msg";
+        msg.textContent = "Sin elementos en esta categoría.";
+        strip.appendChild(msg);
+        return;
       }
 
-      const img = document.createElement("img");
-      img.src = obra.src;
-      img.alt = obra.titulo;
-      img.loading = "lazy";
-      img.decoding = "async";
+      items.forEach((obra, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tile";
+        btn.setAttribute("aria-label", obra.titulo);
 
-      // Si se carga una imagen real con distinta proporción, ajusta la fila automáticamente
-      img.addEventListener("load", () => {
-        if (window.innerWidth > 600 && img.naturalWidth && img.naturalHeight) {
-          const realRatio = img.naturalWidth / img.naturalHeight;
-          btn.style.flexGrow = realRatio.toFixed(3);
-          btn.style.flexBasis = `${Math.round(realRatio * 250)}px`;
-        }
-      });
+        const img = document.createElement("img");
+        img.src = obra.src;
+        img.alt = obra.titulo;
+        img.loading = "lazy";
+        img.decoding = "async";
 
-      const badge = document.createElement("span");
-      badge.className = `card-badge is-${obra.tipo}`;
-      badge.textContent = obra.tipo.toUpperCase();
-
-      const overlay = document.createElement("div");
-      overlay.className = "card-overlay";
-      overlay.innerHTML = `
-        <span class="card-title">${escapeHtml(obra.titulo)}</span>
-        <span class="card-meta">${escapeHtml(obra.subcategoria)}</span>
-      `;
-
-      btn.appendChild(img);
-      btn.appendChild(badge);
-      btn.appendChild(overlay);
-
-      btn.addEventListener("click", () => openLightbox(indexInVisible));
-      return btn;
-    }
-
-    function escapeHtml(text) {
-      return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderGallery() {
-      sectionsContainer.innerHTML = "";
-      visibleList = [];
-
-      const groups = [];
-      if (currentFilter === "all" || currentFilter === "2d") {
-        const items2d = OBRAS.filter((o) => o.tipo === "2d");
-        if (items2d.length) groups.push({ key: "2d", title: "Arte 2D", subtitle: `${items2d.length} obras`, items: items2d });
-      }
-      if (currentFilter === "all" || currentFilter === "3d") {
-        const items3d = OBRAS.filter((o) => o.tipo === "3d");
-        if (items3d.length) groups.push({ key: "3d", title: "Modelado 3D", subtitle: `${items3d.length} modelos`, items: items3d });
-      }
-
-      groups.forEach((group) => {
-        const section = document.createElement("section");
-        section.className = "gallery-section";
-
-        const header = document.createElement("div");
-        header.className = "section-header";
-        header.innerHTML = `
-          <div class="section-title-group">
-            <span class="section-dot is-${group.key}" aria-hidden="true"></span>
-            <h2 class="section-title">${group.title}</h2>
-          </div>
-          <span class="section-subtitle">${group.subtitle}</span>
-        `;
-
-        const grid = document.createElement("div");
-        grid.className = "photo-grid";
-
-        group.items.forEach((obra) => {
-          const idx = visibleList.length;
-          visibleList.push(obra);
-          grid.appendChild(createPhotoCard(obra, idx));
+        btn.appendChild(img);
+        btn.addEventListener("click", () => {
+          if (strip.dataset.dragged === "1") return;
+          openLightbox(items, idx);
         });
 
-        section.appendChild(header);
-        section.appendChild(grid);
-        sectionsContainer.appendChild(section);
+        strip.appendChild(btn);
       });
     }
 
-    /* =====================================================================
-       FILTROS
-       ===================================================================== */
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const nextFilter = btn.dataset.filter;
-        if (nextFilter === currentFilter) return;
+    function setFilter(cat, sub) {
+      activeFilters[cat] = sub;
 
-        currentFilter = nextFilter;
-        filterButtons.forEach((b) => {
-          const active = b.dataset.filter === currentFilter;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        renderGallery();
+      const tabContainer = document.getElementById(`tabs-${cat}`);
+      tabContainer.querySelectorAll(".tab-btn").forEach((tab) => {
+        const isActive = tab.dataset.sub === sub;
+        tab.classList.toggle("is-active", isActive);
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+
+      renderStrip(cat);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        setFilter(tab.dataset.cat, tab.dataset.sub);
       });
     });
 
+    // Clicking "2D" or "3D" resets that section's filter back to "Todos"
+    document.getElementById("btn-reset-2d").addEventListener("click", () => setFilter("2d", "Todos"));
+    document.getElementById("btn-reset-3d").addEventListener("click", () => setFilter("3d", "Todos"));
+
     /* =====================================================================
-       VISOR LIGHTBOX: ABRIR, CERRAR, NAVEGAR, INFO
+       HORIZONTAL STRIP SCROLLING (WHEEL + MOUSE DRAG, NO ARROWS)
        ===================================================================== */
-    function openLightbox(index) {
-      if (!visibleList.length) return;
-      currentIndex = index;
-      populateLightbox();
+    function initHorizontalStrip(strip) {
+      // Translate vertical mouse wheel into horizontal strip scrolling when overflowing
+      strip.addEventListener("wheel", (e) => {
+        if (strip.scrollWidth <= strip.clientWidth + 1) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // Preserve native trackpad horizontal scroll
 
-      // Panel info abierto por defecto en escritorio (>= 900px), cerrado en móvil
-      const shouldOpenInfo = window.innerWidth >= 900;
-      setInfoOpen(shouldOpenInfo);
+        const delta = e.deltaY;
+        const atStart = strip.scrollLeft <= 0;
+        const atEnd = Math.ceil(strip.scrollLeft + strip.clientWidth) >= strip.scrollWidth;
 
+        if ((delta < 0 && atStart) || (delta > 0 && atEnd)) {
+          return; // Allow natural vertical scroll at edges
+        }
+
+        e.preventDefault();
+        strip.scrollLeft += delta;
+      }, { passive: false });
+
+      // Click-and-drag horizontal scrolling (distinguishing >6px drag from click)
+      let isDown = false;
+      let startX = 0;
+      let startScroll = 0;
+      let didDrag = false;
+
+      strip.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        isDown = true;
+        didDrag = false;
+        startX = e.pageX;
+        startScroll = strip.scrollLeft;
+        strip.classList.add("is-dragging");
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+        const dx = e.pageX - startX;
+        if (Math.abs(dx) > 6) {
+          didDrag = true;
+        }
+        if (didDrag) {
+          strip.scrollLeft = startScroll - dx;
+        }
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!isDown) return;
+        isDown = false;
+        strip.classList.remove("is-dragging");
+        strip.dataset.dragged = didDrag ? "1" : "0";
+        if (didDrag) {
+          setTimeout(() => {
+            strip.dataset.dragged = "0";
+          }, 50);
+        }
+      });
+    }
+
+    initHorizontalStrip(stripEls["2d"]);
+    initHorizontalStrip(stripEls["3d"]);
+
+    /* =====================================================================
+       FRAMELESS LIGHTBOX (ZOOM 1x–5x, PAN, PINCH, DOUBLE-TAP, SWIPE, KEYS)
+       ===================================================================== */
+    function openLightbox(items, index) {
+      lbItems = items;
+      lbIndex = index;
+      updateLightboxContent();
+      resetZoom();
       lightbox.classList.add("is-open");
       document.body.classList.add("lightbox-open");
-      resetZoom();
     }
 
     function closeLightbox() {
       lightbox.classList.remove("is-open");
       document.body.classList.remove("lightbox-open");
-      activePointers.clear();
+      pointers.clear();
       lbStage.classList.remove("is-dragging");
     }
 
-    function setInfoOpen(open) {
-      lightbox.classList.toggle("info-open", open);
-      btnToggleInfo.classList.toggle("is-active", open);
-      btnToggleInfo.setAttribute("aria-expanded", open ? "true" : "false");
-    }
-
-    function populateLightbox() {
-      const obra = visibleList[currentIndex];
+    function updateLightboxContent() {
+      const obra = lbItems[lbIndex];
       if (!obra) return;
 
       lbImg.src = obra.src;
       lbImg.alt = obra.titulo;
-      lbCounter.textContent = `${currentIndex + 1} / ${visibleList.length}`;
-      lbTopTitle.textContent = obra.titulo;
+      lbTitle.textContent = obra.titulo;
+      lbDesc.textContent = obra.descripcion;
+      lbSubBadge.textContent = obra.sub.toUpperCase();
 
-      lbPillCat.textContent = obra.tipo.toUpperCase();
-      lbPillCat.className = `lb-pill is-${obra.tipo}`;
-      lbPillSub.textContent = obra.subcategoria;
-
-      lbInfoTitle.textContent = obra.titulo;
-      lbInfoDesc.textContent = obra.descripcion;
-      lbDetailDate.textContent = obra.fecha;
-      lbDetailSoftware.textContent = obra.programa;
-
-      lbDetailTags.innerHTML = "";
-      (obra.etiquetas || []).forEach((tag) => {
-        const span = document.createElement("span");
-        span.className = "lb-tag";
-        span.textContent = tag;
-        lbDetailTags.appendChild(span);
-      });
-
-      const showNav = visibleList.length > 1;
-      btnPrev.style.display = showNav ? "inline-flex" : "none";
-      btnNext.style.display = showNav ? "inline-flex" : "none";
+      const is2d = obra.categoria === "2d";
+      lbCatBadge.textContent = is2d ? "2D" : "3D";
+      lbCatBadge.className = `lb-cat-badge ${is2d ? "lb-cat-badge--2d" : "lb-cat-badge--3d"}`;
     }
 
-    function navigateLightbox(delta) {
-      if (visibleList.length < 2) return;
-      currentIndex = (currentIndex + delta + visibleList.length) % visibleList.length;
+    function stepLightbox(delta) {
+      if (lbItems.length < 2) return;
+      lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
       resetZoom();
-      populateLightbox();
+      updateLightboxContent();
     }
 
-    /* =====================================================================
-       ZOOM Y PAN INTERACTIVO
-       ===================================================================== */
     function clampPan() {
-      if (scale <= 1) {
+      if (zoom <= 1) {
         panX = 0;
         panY = 0;
         return;
       }
       const rect = lbStage.getBoundingClientRect();
-      const maxPanX = (rect.width * (scale - 1)) / 2;
-      const maxPanY = (rect.height * (scale - 1)) / 2;
-      panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
-      panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+      const maxX = Math.max(0, (rect.width * (zoom - 1)) / 2);
+      const maxY = Math.max(0, (rect.height * (zoom - 1)) / 2);
+      panX = Math.max(-maxX, Math.min(maxX, panX));
+      panY = Math.max(-maxY, Math.min(maxY, panY));
     }
 
-    function applyTransform() {
+    function renderZoom() {
       clampPan();
-      lbImg.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${scale})`;
-      btnZoomReset.textContent = `${Math.round(scale * 100)}%`;
-      lbStage.classList.toggle("is-zoomed", scale > 1.01);
+      lbImg.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoom})`;
+      lbZoomReset.textContent = `${Math.round(zoom * 100)}%`;
+      lbStage.classList.toggle("is-zoomed", zoom > 1.01);
     }
 
-    function setZoom(nextScale) {
-      scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, nextScale));
-      if (scale <= 1.01) {
-        scale = 1;
+    function setZoom(next) {
+      zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, next));
+      if (zoom <= 1.01) {
+        zoom = 1;
         panX = 0;
         panY = 0;
       }
-      applyTransform();
+      renderZoom();
     }
 
     function resetZoom() {
-      scale = 1;
+      zoom = 1;
       panX = 0;
       panY = 0;
-      applyTransform();
+      renderZoom();
     }
 
-    function toggleDoubleTapZoom() {
-      if (scale > 1.05) {
+    function toggleDoubleZoom() {
+      if (zoom > 1.05) {
         resetZoom();
       } else {
-        setZoom(2);
+        setZoom(2.2);
       }
     }
 
-    // Botones del visor
-    btnZoomIn.addEventListener("click", () => setZoom(scale + 0.5));
-    btnZoomOut.addEventListener("click", () => setZoom(scale - 0.5));
-    btnZoomReset.addEventListener("click", resetZoom);
-    btnZoomFit.addEventListener("click", resetZoom);
-    btnToggleInfo.addEventListener("click", () => setInfoOpen(!lightbox.classList.contains("info-open")));
-    btnClose.addEventListener("click", closeLightbox);
-    btnPrev.addEventListener("click", (e) => { e.stopPropagation(); navigateLightbox(-1); });
-    btnNext.addEventListener("click", (e) => { e.stopPropagation(); navigateLightbox(1); });
+    lbZoomIn.addEventListener("click", () => setZoom(zoom + 0.5));
+    lbZoomOut.addEventListener("click", () => setZoom(zoom - 0.5));
+    lbZoomReset.addEventListener("click", resetZoom);
+    lbClose.addEventListener("click", closeLightbox);
 
-    // Zoom con rueda del mouse
-    lbStage.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      const step = e.deltaY < 0 ? 0.25 : -0.25;
-      setZoom(scale + step);
-    }, { passive: false });
-
-    // Doble clic en escritorio
-    lbStage.addEventListener("dblclick", (e) => {
-      if (e.target.closest(".lb-nav")) return;
-      toggleDoubleTapZoom();
+    // Clicking dark backdrop outside image closes lightbox when not zoomed
+    lbStage.addEventListener("click", (e) => {
+      if (stageMoved) return;
+      if (e.target === lbStage && zoom === 1) {
+        closeLightbox();
+      }
     });
 
-    // Pointer events para arrastre (pan) y pinch-to-zoom táctil
-    lbStage.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".lb-nav")) return;
+    // Mouse wheel zoom on bare image
+    lbStage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      setZoom(zoom + (e.deltaY < 0 ? 0.35 : -0.35));
+    }, { passive: false });
 
-      // Detectar doble toque rápido en móvil/tablet
-      if (e.pointerType === "touch") {
+    // Double-click zoom toggle on desktop
+    lbStage.addEventListener("dblclick", (e) => {
+      e.preventDefault();
+      toggleDoubleZoom();
+    });
+
+    // Pointer events for drag-to-pan, pinch-to-zoom, double-tap & swipe navigation
+    lbStage.addEventListener("pointerdown", (e) => {
+      stageMoved = false;
+
+      if (e.pointerType === "touch" && pointers.size === 0) {
         const now = Date.now();
-        if (now - lastTapTime < 280 && activePointers.size === 0) {
-          toggleDoubleTapZoom();
+        if (now - lastTapTime < 280) {
+          toggleDoubleZoom();
           lastTapTime = 0;
           return;
         }
         lastTapTime = now;
       }
 
-      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       lbStage.setPointerCapture(e.pointerId);
 
-      if (activePointers.size === 1 && scale > 1) {
+      if (pointers.size === 1) {
         dragStartX = e.clientX;
         dragStartY = e.clientY;
-        panStartX = panX;
-        panStartY = panY;
+        swipeStartX = e.clientX;
+        swipeStartY = e.clientY;
+        startPanX = panX;
+        startPanY = panY;
+        if (zoom > 1) lbStage.classList.add("is-dragging");
+      } else if (pointers.size === 2) {
+        const pts = Array.from(pointers.values());
+        pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        pinchStartZoom = zoom;
         lbStage.classList.add("is-dragging");
-      } else if (activePointers.size === 2) {
-        const pts = Array.from(activePointers.values());
-        lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       }
     });
 
     lbStage.addEventListener("pointermove", (e) => {
-      if (!activePointers.has(e.pointerId)) return;
-      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-      if (activePointers.size === 2) {
-        const pts = Array.from(activePointers.values());
+      if (pointers.size === 2) {
+        const pts = Array.from(pointers.values());
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        if (lastPinchDist > 0) {
-          const factor = dist / lastPinchDist;
-          setZoom(scale * factor);
+        if (pinchStartDist > 0) {
+          stageMoved = true;
+          setZoom(pinchStartZoom * (dist / pinchStartDist));
         }
-        lastPinchDist = dist;
-      } else if (activePointers.size === 1 && scale > 1) {
-        panX = panStartX + (e.clientX - dragStartX);
-        panY = panStartY + (e.clientY - dragStartY);
-        applyTransform();
+      } else if (pointers.size === 1 && zoom > 1) {
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (Math.hypot(dx, dy) > 4) stageMoved = true;
+        panX = startPanX + dx;
+        panY = startPanY + dy;
+        renderZoom();
       }
     });
 
-    function endPointer(e) {
-      activePointers.delete(e.pointerId);
-      if (activePointers.size < 2) lastPinchDist = 0;
-      if (activePointers.size === 0) lbStage.classList.remove("is-dragging");
+    function onPointerEnd(e) {
+      if (!pointers.has(e.pointerId)) return;
+
+      // Swipe left/right to navigate when zoom === 1
+      if (pointers.size === 1 && zoom === 1) {
+        const dx = e.clientX - swipeStartX;
+        const dy = e.clientY - swipeStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          stageMoved = true;
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      }
+
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) pinchStartDist = 0;
+      if (pointers.size === 0) lbStage.classList.remove("is-dragging");
     }
 
-    lbStage.addEventListener("pointerup", endPointer);
-    lbStage.addEventListener("pointercancel", endPointer);
+    lbStage.addEventListener("pointerup", onPointerEnd);
+    lbStage.addEventListener("pointercancel", onPointerEnd);
 
-    // Atajos de teclado dentro del visor
+    // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
       if (!lightbox.classList.contains("is-open")) return;
-
-      switch (e.key) {
-        case "Escape":
-          closeLightbox();
-          break;
-        case "ArrowLeft":
-          navigateLightbox(-1);
-          break;
-        case "ArrowRight":
-          navigateLightbox(1);
-          break;
-        case "+":
-        case "=":
-          setZoom(scale + 0.5);
-          break;
-        case "-":
-          setZoom(scale - 0.5);
-          break;
-        case "0":
-          resetZoom();
-          break;
-        case "i":
-        case "I":
-          setInfoOpen(!lightbox.classList.contains("info-open"));
-          break;
-      }
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
+      else if (e.key === "+" || e.key === "=") setZoom(zoom + 0.5);
+      else if (e.key === "-") setZoom(zoom - 0.5);
+      else if (e.key === "0") resetZoom();
     });
 
-    // Ajustar layout si cambia el tamaño de pantalla
-    let resizeTimer;
     window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        renderGallery();
-        if (lightbox.classList.contains("is-open")) applyTransform();
-      }, 150);
+      if (lightbox.classList.contains("is-open")) renderZoom();
     });
 
-    /* =====================================================================
-       INICIALIZACIÓN
-       ===================================================================== */
-    updateCounts();
-    renderGallery();
+    // Initial render
+    renderStrip("2d");
+    renderStrip("3d");
   </script>
 </body>
 </html>
