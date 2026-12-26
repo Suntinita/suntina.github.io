@@ -229,7 +229,7 @@
       100% { background-position: 200% 0; }
     }
 
-    @keyframes filterEnter {
+    @keyframes stageEnter {
       from {
         opacity: 0;
         transform: translateY(6px);
@@ -262,7 +262,7 @@
 
     .shimmer-box img {
       opacity: 0;
-      transition: opacity 280ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .shimmer-box.is-loaded img {
@@ -285,6 +285,18 @@
       -ms-overflow-style: none;
       -webkit-overflow-scrolling: touch;
       cursor: grab;
+
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 150ms ease, transform 150ms ease;
+      will-change: opacity, transform;
+    }
+
+    /* Estado intermedio al cambiar de grupo: oculta suave antes de reemplazar */
+    .collage-strip.is-switching {
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
     }
 
     .collage-strip::-webkit-scrollbar {
@@ -300,20 +312,18 @@
     .collage-item {
       flex: 0 0 auto;
       height: 100%;
+      min-height: 0;
       width: auto;
       margin: 0;
       padding: 0;
       border: 0;
       border-radius: 0;
+      background: transparent;
       outline: none;
       display: block;
       cursor: pointer;
       filter: brightness(1);
       transition: filter 220ms ease;
-    }
-
-    .collage-item.is-entering {
-      animation: filterEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
     .collage-item:focus-visible {
@@ -336,15 +346,15 @@
 
     /* Efecto Focus SOLO en PC con cursor fino */
     @media (hover: hover) and (pointer: fine) {
-      .collage-strip:hover .collage-item {
+      .collage-strip:not(.is-switching):hover .collage-item {
         filter: brightness(0.42);
       }
 
-      .collage-strip:hover .collage-item:hover {
+      .collage-strip:not(.is-switching):hover .collage-item:hover {
         filter: brightness(1);
       }
 
-      .collage-strip:hover .collage-item:hover img {
+      .collage-strip:not(.is-switching):hover .collage-item:hover img {
         transform: scale(1.03);
       }
     }
@@ -902,7 +912,7 @@
     }
 
     .pv-stage-panel {
-      animation: filterEnter 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      animation: stageEnter 180ms cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -1062,30 +1072,6 @@
         grid-template-columns: 1fr;
       }
     }
-    /* Tira con transición suave y altura mínima para evitar saltos */
-.strip {
-  transition: opacity 0.16s ease, transform 0.16s ease;
-  will-change: opacity, transform;
-}
-
-/* Estado intermedio al cambiar de filtro */
-.strip.is-switching {
-  opacity: 0;
-  transform: translateY(6px);
-  pointer-events: none;
-}
-
-/* Entrada sutil de cada foto */
-.strip-item {
-  opacity: 1;
-  transform: scale(1);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.strip.is-switching .strip-item {
-  opacity: 0;
-  transform: scale(0.985);
-}
   </style>
 </head>
 <body>
@@ -1094,7 +1080,6 @@
       <!-- SECCIÓN 2D -->
       <section class="gallery-section accent-2d" aria-label="Galería 2D">
         <div class="toolbar">
-          <!-- Badge estrictamente decorativo (NO botón) -->
           <div class="cat-badge cat-badge--2d" aria-hidden="true">2D</div>
           <div class="tabs" role="tablist" aria-label="Filtros 2D" id="tabs-2d">
             <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="2D" data-sub="todos">Todos</button>
@@ -1113,7 +1098,6 @@
       <!-- SECCIÓN 3D -->
       <section class="gallery-section accent-3d" aria-label="Galería 3D">
         <div class="toolbar">
-          <!-- Badge estrictamente decorativo (NO botón) -->
           <div class="cat-badge cat-badge--3d" aria-hidden="true">3D</div>
           <div class="tabs" role="tablist" aria-label="Filtros 3D" id="tabs-3d">
             <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="3D" data-sub="todos">Todos</button>
@@ -1159,7 +1143,7 @@
 
     <div class="lb-stage" id="lb-stage">
       <div class="lb-img-wrap" id="lb-img-wrap">
-        <img class="lb-img" id="lb-img" src="" alt="" draggable="false" />
+        <img class="lb-img" id="lb-img" alt="" draggable="false" />
       </div>
     </div>
 
@@ -1239,7 +1223,7 @@
   <!-- Ampliación sin marco para imágenes dentro de Proceso -->
   <div class="sub-lightbox" id="sub-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
     <button type="button" class="lb-close" id="sub-lb-close" aria-label="Cerrar vista ampliada">×</button>
-    <img id="sub-lb-img" src="" alt="" />
+    <img id="sub-lb-img" alt="" draggable="false" />
   </div>
 
   <script>
@@ -1346,7 +1330,6 @@
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    /* Helper rápido para armar datos de proceso consistentes */
     function buildProceso2D(idLabel, w, h, bg, fg, tipoMain, notas) {
       return {
         terminado: {
@@ -1811,7 +1794,8 @@
     let lbIndex = 0;
     let isDrawerOpen = false;
     let isProcessOpen = false;
-    let currentProcessStage = 'terminado';
+    let activeProcessStage = 'terminado';
+    let stepTimers = [];
     let scale = 1;
     let panX = 0;
     let panY = 0;
@@ -1836,11 +1820,17 @@
        ===================================================================== */
     function safeSetHash(hashValue) {
       try {
+        if (!hashValue || hashValue === '#') {
+          if (window.location.hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+          return;
+        }
         if (window.location.hash !== hashValue) {
           history.replaceState(null, '', hashValue);
         }
       } catch (err) {
-        // Ignorado en sandboxes donde history.replaceState no está permitido
+        // Ignorado en entornos donde history.replaceState no está permitido
       }
     }
 
@@ -1863,39 +1853,53 @@
       }
     }
 
+    function clearStepTimers() {
+      stepTimers.forEach((id) => clearTimeout(id));
+      stepTimers = [];
+    }
+
     /* =====================================================================
-       COLLAGE: RENDER, FILTROS (180ms) Y SCROLL HORIZONTAL FLUIDO
+       COLLAGE: RENDER, FILTRO SUAVE (SIN SALTOS) Y SCROLL HORIZONTAL FLUIDO
        ===================================================================== */
     function getFilteredItems(categoria) {
       const sub = activeFilters[categoria];
       return OBRAS.filter((item) => item.categoria === categoria && (sub === 'todos' || item.subcategoria === sub));
     }
 
-   const switchTimers = {};
+    const switchTimers = { '2D': null, '3D': null };
 
-    function renderStrip(categoria, animateEnter = false) {
+    function renderStrip(categoria, animateSwitch = false) {
       const strip = stripEls[categoria];
       const items = getFilteredItems(categoria);
 
-      if (!animateEnter) {
-        pintarStrip(strip, items, categoria, animateEnter);
+      if (switchTimers[categoria]) {
+        clearTimeout(switchTimers[categoria]);
+        switchTimers[categoria] = null;
+      }
+
+      if (!animateSwitch) {
+        strip.classList.remove('is-switching');
+        pintarStrip(strip, items);
         return;
       }
 
-      if (switchTimers[categoria]) clearTimeout(switchTimers[categoria]);
-      if (strip.offsetHeight > 0) strip.style.minHeight = `${strip.offsetHeight}px`;
+      // 1. Oculta suave toda la tira (mantiene altura fija --row-height)
       strip.classList.add('is-switching');
 
+      // 2. Cuando termina el fade-out (150ms), reemplaza y vuelve a mostrar suave
       switchTimers[categoria] = setTimeout(() => {
-        pintarStrip(strip, items, categoria, animateEnter);
+        switchTimers[categoria] = null;
+        pintarStrip(strip, items);
+
         requestAnimationFrame(() => {
-          strip.classList.remove('is-switching');
-          setTimeout(() => { strip.style.minHeight = ''; }, 180);
+          requestAnimationFrame(() => {
+            strip.classList.remove('is-switching');
+          });
         });
       }, 150);
     }
 
-    function pintarStrip(strip, items, categoria, animateEnter) {
+    function pintarStrip(strip, items) {
       strip.innerHTML = '';
       strip.scrollLeft = 0;
 
@@ -1914,14 +1918,12 @@
         btn.style.aspectRatio = `${obra.w} / ${obra.h}`;
         btn.setAttribute('aria-label', obra.titulo);
 
-        if (animateEnter) {
-          btn.classList.add('is-entering');
-          btn.style.animationDelay = `${Math.min(idx, 6) * 18}ms`;
-        }
-
         const img = document.createElement('img');
         img.src = obra.src;
         img.alt = obra.alt || obra.titulo;
+        img.width = obra.w;
+        img.height = obra.h;
+        img.draggable = false;
         img.loading = 'lazy';
         img.decoding = 'async';
 
@@ -2008,7 +2010,7 @@
        ===================================================================== */
     function positionArrowBtn() {
       if (isDrawerOpen) {
-        lbArrowBtn.style.bottom = `${lbDrawer.offsetHeight + 8}px`;
+        lbArrowBtn.style.bottom = `${lbDrawer.getBoundingClientRect().height + 8}px`;
       } else {
         lbArrowBtn.style.bottom = '14px';
       }
@@ -2041,11 +2043,16 @@
       lbCatBadge.className = `cat-badge cat-badge--sm ${is2d ? 'cat-badge--2d' : 'cat-badge--3d'}`;
       btnOpenProcess.classList.toggle('is-3d', !is2d);
 
-      safeSetHash(`#obra/${obra.id}`);
+      safeSetHash(`#obra/${encodeURIComponent(obra.id)}`);
       if (isDrawerOpen) requestAnimationFrame(positionArrowBtn);
     }
 
     function openLightbox(items, index) {
+      clearStepTimers();
+      lbImgWrap.classList.remove('is-sliding');
+      lbImgWrap.style.transform = '';
+      lbImgWrap.style.opacity = '';
+
       lbItems = items;
       lbIndex = index;
       updateLightboxContent();
@@ -2056,39 +2063,47 @@
     }
 
     function closeLightbox() {
+      clearStepTimers();
       setDrawerOpen(false);
       lightbox.classList.remove('is-open');
       updateOverlayLock();
       pointers.clear();
+      isSwiping = false;
       lbStage.classList.remove('is-dragging');
+      lbImgWrap.classList.remove('is-sliding');
       lbImgWrap.style.transform = '';
       lbImgWrap.style.opacity = '';
-      safeSetHash('#');
+      safeSetHash('');
     }
 
     function stepLightbox(delta) {
       if (lbItems.length < 2) return;
+      clearStepTimers();
+
       const outDir = delta > 0 ? -48 : 48;
       lbImgWrap.classList.add('is-sliding');
       lbImgWrap.style.opacity = '0';
       lbImgWrap.style.transform = `translate3d(${outDir}px, 0, 0) scale(0.98)`;
 
-      setTimeout(() => {
+      stepTimers.push(setTimeout(() => {
         lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
         resetZoom();
         updateLightboxContent();
         lbImgWrap.style.transform = `translate3d(${-outDir}px, 0, 0) scale(0.98)`;
 
         requestAnimationFrame(() => {
-          lbImgWrap.style.opacity = '1';
-          lbImgWrap.style.transform = 'translate3d(0, 0, 0) scale(1)';
-          setTimeout(() => {
-            lbImgWrap.classList.remove('is-sliding');
-            lbImgWrap.style.transform = '';
-            lbImgWrap.style.opacity = '';
-          }, 190);
+          requestAnimationFrame(() => {
+            lbImgWrap.style.opacity = '1';
+            lbImgWrap.style.transform = 'translate3d(0, 0, 0) scale(1)';
+            stepTimers.push(setTimeout(() => {
+              lbImgWrap.classList.remove('is-sliding');
+              lbImgWrap.style.transform = '';
+              lbImgWrap.style.opacity = '';
+              stepTimers = [];
+            }, 190));
+          });
         });
-      }, 110);
+      }, 110));
     }
 
     lbArrowBtn.addEventListener('click', (e) => {
@@ -2099,14 +2114,16 @@
     lbClose.addEventListener('click', closeLightbox);
 
     function clampPan() {
-      if (scale <= 1) {
+      if (scale <= 1.001) {
         panX = 0;
         panY = 0;
         return;
       }
-      const rect = lbStage.getBoundingClientRect();
-      const maxX = Math.max(0, (rect.width * (scale - 1)) / 2);
-      const maxY = Math.max(0, (rect.height * (scale - 1)) / 2);
+      const stageRect = lbStage.getBoundingClientRect();
+      const imgW = lbImg.offsetWidth || stageRect.width;
+      const imgH = lbImg.offsetHeight || stageRect.height;
+      const maxX = Math.max(0, (imgW * scale - stageRect.width) / 2);
+      const maxY = Math.max(0, (imgH * scale - stageRect.height) / 2);
       panX = Math.max(-maxX, Math.min(maxX, panX));
       panY = Math.max(-maxY, Math.min(maxY, panY));
     }
@@ -2148,6 +2165,7 @@
 
     lbStage.addEventListener('dblclick', (e) => {
       e.preventDefault();
+      stageMoved = true;
       if (scale > 1.05) resetZoom();
       else zoomAtPoint(2.2, e.clientX, e.clientY);
     });
@@ -2170,6 +2188,7 @@
       if (e.pointerType === 'touch' && pointers.size === 0) {
         const now = Date.now();
         if (now - lastTapTime < 280) {
+          stageMoved = true;
           if (scale > 1.05) resetZoom();
           else zoomAtPoint(2.2, e.clientX, e.clientY);
           lastTapTime = 0;
@@ -2179,7 +2198,11 @@
       }
 
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      lbStage.setPointerCapture(e.pointerId);
+      try {
+        lbStage.setPointerCapture(e.pointerId);
+      } catch (err) {
+        // Ignorado si el navegador no permite capturar el puntero
+      }
 
       if (pointers.size === 1) {
         dragStartX = e.clientX;
@@ -2230,24 +2253,40 @@
     function onPointerEnd(e) {
       if (!pointers.has(e.pointerId)) return;
 
+      const isActualRelease = e.type === 'pointerup';
+
       if (pointers.size === 1 && isSwiping) {
         const dx = e.clientX - swipeStartX;
         const dy = e.clientY - swipeStartY;
         isSwiping = false;
-        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (isActualRelease && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
           stepLightbox(dx < 0 ? 1 : -1);
         } else {
           lbImgWrap.classList.add('is-sliding');
           lbImgWrap.style.transform = 'translate3d(0, 0, 0)';
-          setTimeout(() => {
+          clearStepTimers();
+          stepTimers.push(setTimeout(() => {
             lbImgWrap.classList.remove('is-sliding');
             lbImgWrap.style.transform = '';
-          }, 180);
+            stepTimers = [];
+          }, 180));
         }
       }
 
       pointers.delete(e.pointerId);
       if (pointers.size < 2) pinchStartDist = 0;
+
+      // Re-ancla el dedo restante al levantar el otro tras un pinch
+      if (pointers.size === 1) {
+        const remaining = Array.from(pointers.values())[0];
+        dragStartX = remaining.x;
+        dragStartY = remaining.y;
+        swipeStartX = remaining.x;
+        swipeStartY = remaining.y;
+        startPanX = panX;
+        startPanY = panY;
+      }
+
       if (pointers.size === 0) lbStage.classList.remove('is-dragging');
     }
 
@@ -2275,7 +2314,7 @@
     });
 
     function renderProcessStage(obra, stage) {
-      currentProcessStage = stage;
+      activeProcessStage = stage;
       pvTabs.querySelectorAll('.tab-btn').forEach((btn) => {
         const isActive = btn.dataset.stage === stage;
         btn.classList.toggle('is-active', isActive);
@@ -2293,6 +2332,9 @@
         const img = document.createElement('img');
         img.src = data.src;
         img.alt = `${obra.titulo} — ${stage}`;
+        img.width = data.w;
+        img.height = data.h;
+        img.draggable = false;
         img.loading = 'lazy';
         img.decoding = 'async';
         attachShimmerLoad(frame, img);
@@ -2322,6 +2364,9 @@
           const img = document.createElement('img');
           img.src = entry.src;
           img.alt = entry.label || obra.titulo;
+          img.width = entry.w;
+          img.height = entry.h;
+          img.draggable = false;
           img.loading = 'lazy';
           img.decoding = 'async';
           attachShimmerLoad(wrap, img);
@@ -2362,7 +2407,7 @@
       processView.scrollTop = 0;
       processView.classList.add('is-open');
       updateOverlayLock();
-      safeSetHash(`#obra/${obra.id}/proceso`);
+      safeSetHash(`#obra/${encodeURIComponent(obra.id)}/proceso`);
     }
 
     function closeProcessView() {
@@ -2371,7 +2416,7 @@
       processView.classList.remove('is-open');
       updateOverlayLock();
       const obra = lbItems[lbIndex];
-      safeSetHash(obra ? `#obra/${obra.id}` : '#');
+      safeSetHash(obra ? `#obra/${encodeURIComponent(obra.id)}` : '');
     }
 
     btnOpenProcess.addEventListener('click', openProcessView);
@@ -2380,7 +2425,8 @@
     pvTabs.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const obra = lbItems[lbIndex];
-        if (obra) renderProcessStage(obra, btn.dataset.stage);
+        if (!obra || btn.dataset.stage === activeProcessStage) return;
+        renderProcessStage(obra, btn.dataset.stage);
       });
     });
 
@@ -2426,6 +2472,42 @@
     });
 
     /* =====================================================================
+       ENLACES DIRECTOS POR HASH (#obra/ID y #obra/ID/proceso)
+       ===================================================================== */
+    function openFromHash() {
+      const raw = window.location.hash || '';
+      if (!raw || raw === '#') {
+        if (isProcessOpen) closeProcessView();
+        if (lightbox.classList.contains('is-open')) closeLightbox();
+        return;
+      }
+
+      const match = raw.match(/^#obra\/([^/]+)(\/proceso)?$/);
+      if (!match) return;
+
+      const obraId = decodeURIComponent(match[1]);
+      const wantsProcess = Boolean(match[2]);
+      const target = OBRAS.find((item) => item.id === obraId);
+      if (!target) return;
+
+      const filtered = getFilteredItems(target.categoria);
+      let idx = filtered.findIndex((item) => item.id === obraId);
+      let list = filtered;
+
+      if (idx < 0) {
+        list = OBRAS.filter((item) => item.categoria === target.categoria);
+        idx = list.findIndex((item) => item.id === obraId);
+      }
+      if (idx < 0) return;
+
+      openLightbox(list, idx);
+      if (wantsProcess) openProcessView();
+      else if (isProcessOpen) closeProcessView();
+    }
+
+    window.addEventListener('hashchange', openFromHash);
+
+    /* =====================================================================
        COPIAR DISCORD AL PORTAPAPELES + MINI TOAST
        ===================================================================== */
     const btnDiscord = document.getElementById('btn-discord');
@@ -2441,16 +2523,18 @@
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
+      let copied = false;
       try {
-        document.execCommand('copy');
+        copied = document.execCommand('copy');
       } catch (err) {
-        console.error('Error al copiar Discord:', err);
+        copied = false;
       }
       document.body.removeChild(ta);
+      return copied;
     }
 
-    function showToast() {
-      copyToast.textContent = `Copiado: ${DISCORD_USER}`;
+    function showToast(message) {
+      copyToast.textContent = message;
       copyToast.classList.add('is-visible');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
@@ -2459,22 +2543,22 @@
     }
 
     btnDiscord.addEventListener('click', () => {
+      const okMsg = `Copiado: ${DISCORD_USER}`;
+      const errMsg = `Usuario: ${DISCORD_USER}`;
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(DISCORD_USER)
-          .then(showToast)
-          .catch(() => {
-            fallbackCopy(DISCORD_USER);
-            showToast();
-          });
+          .then(() => showToast(okMsg))
+          .catch(() => showToast(fallbackCopy(DISCORD_USER) ? okMsg : errMsg));
       } else {
-        fallbackCopy(DISCORD_USER);
-        showToast();
+        showToast(fallbackCopy(DISCORD_USER) ? okMsg : errMsg);
       }
     });
 
-    // Render inicial
+    // Render inicial + apertura directa si la URL trae #obra/...
     renderStrip('2D', false);
     renderStrip('3D', false);
+    openFromHash();
   </script>
 </body>
 </html>
