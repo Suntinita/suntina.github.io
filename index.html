@@ -24,13 +24,10 @@
       --text: #f5f5f5;
       --muted: #b8b8b8;
       --subtle: #7d7d7d;
-      --tab-inactive: #9a9a9a;
-      --tab-active-bg: #333333;
+      --btn-hover-bg: #333333;
 
       --orange: #ff7300;
-      --orange-lip: #b84f00;
       --blue: #1668ff;
-      --blue-lip: #0d42a6;
 
       --row-height: clamp(220px, 34vh, 380px);
     }
@@ -86,7 +83,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding-top: clamp(14px, 2.4vh, 26px);
+      padding-top: clamp(16px, 2.6vh, 28px);
       padding-bottom: 20px;
       overflow-x: clip;
     }
@@ -102,18 +99,18 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 4px;
     }
 
     /* =====================================================================
-       3. BARRA DE CONTROLES: BADGE DECORATIVO 2D/3D + PESTAÑAS PLANAS MATE
+       3. BARRA DE CONTROLES: TÍTULOS PLANOS + BOTONES TRANSPARENTES
        ===================================================================== */
     .toolbar {
       display: flex;
       align-items: center;
       flex-wrap: nowrap;
-      gap: 10px;
-      padding: 0 16px 4px;
+      gap: 12px;
+      padding: 2px 16px 9px;
       overflow-x: auto;
       overflow-y: hidden;
       scrollbar-width: none;
@@ -125,127 +122,131 @@
       display: none;
     }
 
-    /* Badges 2D y 3D ESTRICTAMENTE DECORATIVOS (no interactivos) */
+    /* Títulos planos (DIBUJOS 2D / MODELOS 3D) — sin sombra, sin borde, sin efecto 3D */
     .cat-badge {
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 36px;
-      min-width: 56px;
-      padding: 0 16px;
-      border: 1px solid #000000;
-      border-radius: 3px;
+      gap: 0.28em;
+      height: 32px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
       color: #ffffff;
       font-family: 'Roboto', sans-serif;
       font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.03em;
+      font-weight: 400;
+      letter-spacing: 0.02em;
       line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
       cursor: default;
     }
 
+    .cat-badge strong {
+      font-weight: 700;
+    }
+
     .cat-badge--2d {
       background-color: var(--orange);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 3px 0 var(--orange-lip),
-        0 5px 10px rgba(0, 0, 0, 0.72);
     }
 
     .cat-badge--3d {
       background-color: var(--blue);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 3px 0 var(--blue-lip),
-        0 5px 10px rgba(0, 0, 0, 0.72);
     }
 
     .cat-badge--sm {
       height: 24px;
-      min-width: 38px;
-      padding: 0 9px;
-      font-size: 11px;
-      border-radius: 2px;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        0 2px 0 var(--orange-lip);
+      min-width: 36px;
+      padding: 0 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
     }
 
-    .cat-badge--3d.cat-badge--sm {
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        0 2px 0 var(--blue-lip);
-    }
-
-    /* Pestañas planas mate + línea inferior sólida 2px (ancho reservado en bold) */
+    /* Pestañas: transparentes en reposo, barra separada en activa, caja gris en hover */
     .tabs {
       display: flex;
       align-items: center;
       flex-wrap: nowrap;
-      gap: 4px;
+      gap: 6px;
     }
 
     .tab-btn {
+      position: relative;
       flex: 0 0 auto;
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 34px;
-      padding: 0 13px;
+      height: 32px;
+      padding: 0 12px;
       border: 0;
-      border-bottom: 2px solid transparent;
       border-radius: 2px;
       background-color: transparent;
-      color: var(--tab-inactive);
+      color: #ffffff;
       font-family: 'Roboto', sans-serif;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 500;
       line-height: 1;
       cursor: pointer;
       white-space: nowrap;
       user-select: none;
       -webkit-user-select: none;
-      transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+      transition: background-color 140ms ease;
     }
 
-    /* Reserva invisiblemente el ancho en negrita para evitar desplazamientos */
-    .tab-btn::after {
-      content: attr(data-label);
-      font-weight: 700;
-      height: 0;
-      line-height: 0;
-      visibility: hidden;
-      overflow: hidden;
+    /* Barra inferior del estado activo (separada 2px debajo de la caja del botón) */
+    .tab-btn::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 3px;
+      border-radius: 2px;
+      background-color: transparent;
       pointer-events: none;
-      user-select: none;
+      transition: background-color 140ms ease;
     }
 
-    .tab-btn:hover {
-      color: #ffffff;
+    .accent-2d .tab-btn.is-active::before {
+      background-color: var(--orange);
     }
 
-    .tab-btn.is-active {
-      background-color: var(--tab-active-bg);
-      color: #ffffff;
-      font-weight: 700;
+    .accent-3d .tab-btn.is-active::before {
+      background-color: var(--blue);
     }
 
-    .accent-2d .tab-btn.is-active {
-      border-bottom-color: var(--orange);
+    @media (hover: hover) and (pointer: fine) {
+      .tab-btn:hover,
+      .btn-process:hover,
+      .pv-back:hover,
+      .lb-close:hover,
+      .lb-arrow-btn:hover {
+        background-color: var(--btn-hover-bg);
+      }
     }
 
-    .accent-3d .tab-btn.is-active {
-      border-bottom-color: var(--blue);
+    .tab-btn:active,
+    .btn-process:active,
+    .pv-back:active,
+    .lb-close:active,
+    .lb-arrow-btn:active {
+      background-color: var(--btn-hover-bg);
     }
 
-    .tab-btn:focus-visible {
+    .tab-btn:focus-visible,
+    .btn-process:focus-visible,
+    .pv-back:focus-visible,
+    .lb-close:focus-visible,
+    .lb-arrow-btn:focus-visible {
       outline: 2px solid #ffffff;
-      outline-offset: 1px;
+      outline-offset: 2px;
     }
 
     /* =====================================================================
@@ -314,7 +315,7 @@
       align-items: stretch;
       gap: 0;
       margin: 0;
-      padding: 0;
+      padding: 0 0 0 16px;
       overflow-x: auto;
       overflow-y: hidden;
       scrollbar-width: none;
@@ -424,13 +425,13 @@
     .empty-msg {
       display: flex;
       align-items: center;
-      padding: 0 16px;
+      padding: 0;
       color: var(--subtle);
       font-size: 13px;
     }
 
     /* =====================================================================
-       5. FOOTER MINIMALISTA + DISCORD COPIAR AL PORTAPAPELES
+       5. FOOTER MINIMALISTA + DISCORD COPIAR AL PORTAPAPELES (SIN CAMBIOS)
        ===================================================================== */
     .social-footer {
       width: 100%;
@@ -565,9 +566,9 @@
       z-index: 35;
       width: 34px;
       height: 34px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 0;
       border-radius: 2px;
-      background-color: rgba(12, 12, 12, 0.52);
+      background-color: transparent;
       color: #ffffff;
       font-family: 'Roboto', sans-serif;
       font-size: 24px;
@@ -576,21 +577,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.82;
       cursor: pointer;
       user-select: none;
-      transition: opacity 0.14s ease, background-color 0.14s ease;
-    }
-
-    .lb-close:hover {
-      opacity: 1;
-      background-color: rgba(28, 28, 28, 0.85);
-    }
-
-    .lb-close:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: 2px;
-      opacity: 1;
+      transition: background-color 140ms ease;
     }
 
     /* Escenario completo donde flota la imagen sin marco */
@@ -669,7 +658,7 @@
       transition: none;
     }
 
-    /* Flecha ↑ inferior centrada (anclada al mismo marco que .lightbox) */
+    /* Flecha ↑ inferior centrada */
     .lb-arrow-btn {
       position: absolute;
       left: 50%;
@@ -679,9 +668,8 @@
       height: 34px;
       border: 0;
       border-radius: 2px;
-      background: transparent;
+      background-color: transparent;
       color: #ffffff;
-      opacity: 0.8;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -690,17 +678,7 @@
       transition:
         transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
         bottom 300ms cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 150ms ease;
-    }
-
-    .lb-arrow-btn:hover {
-      opacity: 1;
-    }
-
-    .lb-arrow-btn:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: 2px;
-      opacity: 1;
+        background-color 140ms ease;
     }
 
     .lb-arrow-btn svg {
@@ -742,7 +720,7 @@
       width: 100%;
       max-width: 1000px;
       margin: 0 auto;
-      padding: 22px 24px 26px;
+      padding: 22px 24px 28px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -776,12 +754,12 @@
       justify-content: center;
       height: 24px;
       padding: 0 10px;
-      border-radius: 2px;
+      border-radius: 0;
       background-color: #242424;
-      border: 1px solid #3a3a3a;
-      color: #e6e6e6;
+      border: 0;
+      color: #ffffff;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 500;
       letter-spacing: 0.02em;
       line-height: 1;
       white-space: nowrap;
@@ -839,37 +817,43 @@
       color: #e2e2e2;
     }
 
-    /* Botón cuadrado "Ver proceso →" */
+    /* Botón "Ver proceso →" con el mismo diseño que las pestañas */
     .btn-process {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      height: 36px;
-      padding: 0 16px;
-      background-color: #1c1c1c;
-      border: 1px solid #333333;
-      border-bottom: 2px solid var(--orange);
+      height: 32px;
+      padding: 0 12px;
+      background-color: transparent;
+      border: 0;
       border-radius: 2px;
       color: #ffffff;
       font-family: 'Roboto', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
       cursor: pointer;
       user-select: none;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
+      -webkit-user-select: none;
+      transition: background-color 140ms ease;
     }
 
-    .btn-process.is-3d {
-      border-bottom-color: var(--blue);
+    .btn-process::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 3px;
+      border-radius: 2px;
+      background-color: var(--orange);
+      pointer-events: none;
+      transition: background-color 140ms ease;
     }
 
-    .btn-process:hover {
-      background-color: #292929;
-    }
-
-    .btn-process:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: 2px;
+    .btn-process.is-3d::before {
+      background-color: var(--blue);
     }
 
     /* =====================================================================
@@ -907,7 +891,7 @@
       z-index: 20;
       background-color: rgba(0, 0, 0, 0.94);
       border-bottom: 1px solid #1e1e1e;
-      padding: 14px 20px;
+      padding: 14px 20px 10px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -928,35 +912,29 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
+    /* Botón "← Volver" con el mismo diseño limpio */
     .pv-back {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 34px;
-      padding: 0 13px;
-      background-color: #161616;
-      border: 1px solid #2e2e2e;
+      height: 32px;
+      padding: 0 12px;
+      background-color: transparent;
+      border: 0;
       border-radius: 2px;
-      color: #f0f0f0;
+      color: #ffffff;
       font-family: 'Roboto', sans-serif;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 500;
+      line-height: 1;
       cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease;
-    }
-
-    .pv-back:hover {
-      background-color: #242424;
-      border-color: #4a4a4a;
-    }
-
-    .pv-back:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: 2px;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background-color 140ms ease;
     }
 
     .pv-title {
@@ -972,8 +950,10 @@
       margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      padding: 0 0 8px;
       overflow-x: auto;
+      overflow-y: hidden;
       scrollbar-width: none;
     }
 
@@ -1100,21 +1080,34 @@
       }
 
       .toolbar {
-        padding: 0 12px 4px;
+        padding: 2px 12px 9px;
         gap: 8px;
       }
 
       .cat-badge {
-        height: 32px;
-        min-width: 48px;
-        padding: 0 12px;
-        font-size: 14px;
+        height: 28px;
+        padding: 0 8px;
+        font-size: 13.5px;
+      }
+
+      .cat-badge--sm {
+        height: 24px;
+        padding: 0 8px;
+        font-size: 11.5px;
+      }
+
+      .tabs {
+        gap: 4px;
       }
 
       .tab-btn {
-        height: 32px;
-        padding: 0 11px;
+        height: 28px;
+        padding: 0 10px;
         font-size: 13px;
+      }
+
+      .collage-strip {
+        padding-left: 12px;
       }
 
       .social-footer {
@@ -1141,11 +1134,11 @@
       }
 
       .lb-drawer-inner {
-        padding: 18px 16px 24px;
+        padding: 18px 16px 26px;
       }
 
       .pv-header {
-        padding: 12px 14px;
+        padding: 12px 14px 10px;
       }
 
       .pv-body {
@@ -1162,18 +1155,20 @@
   <main class="portfolio">
     <div class="sections-stack">
       <!-- SECCIÓN 2D -->
-      <section class="gallery-section accent-2d" aria-label="Galería 2D">
+      <section class="gallery-section accent-2d" aria-label="Galería de Dibujos 2D">
         <div class="toolbar">
-          <div class="cat-badge cat-badge--2d" aria-hidden="true">2D</div>
+          <div class="cat-badge cat-badge--2d" aria-hidden="true">
+            <span>DIBUJOS</span><strong>2D</strong>
+          </div>
           <div class="tabs" role="tablist" aria-label="Filtros 2D" id="tabs-2d">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="2D" data-sub="todos" data-label="Todos">Todos</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="full_body" data-label="Full Body">Full Body</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="bust_shot" data-label="Bust Shot">Bust Shot</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="half_body" data-label="Half Body">Half Body</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="ref_ocs" data-label="Ref. OCs">Ref. OCs</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="chibis" data-label="Chibis">Chibis</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="emotes" data-label="Emotes">Emotes</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="stickers" data-label="Stickers">Stickers</button>
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="2D" data-sub="todos">Todos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="full_body">Full Body</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="bust_shot">Bust Shot</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="half_body">Half Body</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="ref_ocs">Ref. OCs</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="chibis">Chibis</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="emotes">Emotes</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="2D" data-sub="stickers">Stickers</button>
           </div>
         </div>
         <div class="collage-viewport" id="vp-2d">
@@ -1182,15 +1177,17 @@
       </section>
 
       <!-- SECCIÓN 3D -->
-      <section class="gallery-section accent-3d" aria-label="Galería 3D">
+      <section class="gallery-section accent-3d" aria-label="Galería de Modelos 3D">
         <div class="toolbar">
-          <div class="cat-badge cat-badge--3d" aria-hidden="true">3D</div>
+          <div class="cat-badge cat-badge--3d" aria-hidden="true">
+            <span>MODELOS</span><strong>3D</strong>
+          </div>
           <div class="tabs" role="tablist" aria-label="Filtros 3D" id="tabs-3d">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="3D" data-sub="todos" data-label="Todos">Todos</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="prop_simple" data-label="Prop Simple">Prop Simple</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="prop_complejo" data-label="Prop Complejo">Prop Complejo</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="full_body_fnaf" data-label="Full Body FNaF">Full Body FNaF</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="full_body_organico" data-label="Full Body Orgánico">Full Body Orgánico</button>
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-cat="3D" data-sub="todos">Todos</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="prop_simple">Prop Simple</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="prop_complejo">Prop Complejo</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="full_body_fnaf">Full Body FNaF</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="3D" data-sub="full_body_organico">Full Body Orgánico</button>
           </div>
         </div>
         <div class="collage-viewport" id="vp-3d">
@@ -1199,7 +1196,7 @@
       </section>
     </div>
 
-    <!-- Pie de página minimalista -->
+    <!-- Pie de página minimalista (sin cambios) -->
     <footer class="social-footer" aria-label="Redes sociales y enlaces">
       <a class="social-link" id="link-x" href="https://x.com/SuntinaArtista" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1299,9 +1296,9 @@
       </div>
 
       <div class="pv-tabs-row" role="tablist" aria-label="Etapas del proceso" id="pv-tabs">
-        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-stage="terminado" data-label="Terminado">Terminado</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-stage="proceso" data-label="Proceso">Proceso</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-stage="boceto" data-label="Boceto">Boceto</button>
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-stage="terminado">Terminado</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-stage="proceso">Proceso</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-stage="boceto">Boceto</button>
       </div>
     </header>
 
@@ -1850,11 +1847,6 @@
       '2D': document.getElementById('strip-2d'),
       '3D': document.getElementById('strip-3d')
     };
-
-    // Respaldo automático de data-label si agregás pestañas nuevas en HTML
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      if (!btn.dataset.label) btn.dataset.label = btn.textContent.trim();
-    });
 
     const lightbox = document.getElementById('lightbox');
     const lbCounter = document.getElementById('lb-counter');
